@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REVIVE | Product Overview</title>
+  <link rel="stylesheet" href="buyer-products.css" />
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="top-header">
+    <div class="header-left">
+      <div class="brand-logo">
+        <span class="logo-icon">⚙️</span>
+        <span class="brand-name">REVIVE</span>
+        <span class="brand-divider">|</span>
+        <span class="portal-title">Buyer Portal</span>
+      </div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <span>Dashboard</span>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-current">Product Overview</span>
+      </nav>
+    </div>
+
+    <div class="header-right">
+      <button id="cartToggleBtn" class="cart-badge-btn" type="button" title="View RFQ Cart">
+        RFQ Cart (<span id="cartCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="app-container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <button type="button" id="sidebarToggle" class="sidebar-toggle" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar">
+            <span></span><span></span><span></span>
+          </button>
+          <span class="sidebar-brand-box"></span>
+          <span class="sidebar-brand-text">REVIVE</span>
+        </div>
+
+        <!-- Buyer Profile above Dashboard -->
+        <div class="sidebar-profile">
+          <img
+            src="https://ui-avatars.com/api/?name=Kunal+Electronics&background=E07139&color=fff&size=96"
+            alt="Buyer Avatar"
+            class="profile-avatar"
+          />
+          <div class="profile-info">
+            <div class="profile-name">Kunal Electronics</div>
+            <div class="profile-role">Customer</div>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav class="sidebar-nav" aria-label="Main Navigation">
+          <a href="buyer-products.html" class="nav-item active" title="Dashboard">
+            <span class="nav-icon" aria-hidden="true">⌂</span>
+            <span class="nav-label">Dashboard</span>
+          </a>
+          <a href="buyer-rfq.html" class="nav-item" title="RFQ & Quotation">
+            <span class="nav-icon" aria-hidden="true">▤</span>
+            <span class="nav-label">RFQ &amp; Quotation</span>
+          </a>
+          <a href="buyer-orders.html" class="nav-item" title="Order & Payment Details">
+            <span class="nav-icon" aria-hidden="true">▣</span>
+            <span class="nav-label">Order &amp; Payment Details</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Sidebar Utilities -->
+      <div class="sidebar-bottom">
+        <a href="#help" class="nav-item" data-utility="Help & Support" title="Help & Support">
+          <span class="nav-icon" aria-hidden="true">?</span>
+          <span class="nav-label">Help &amp; Support</span>
+        </a>
+        <a href="#settings" class="nav-item" data-utility="Settings" title="Settings">
+          <span class="nav-icon" aria-hidden="true">⚙</span>
+          <span class="nav-label">Settings</span>
+        </a>
+        <a href="#logout" class="nav-item logout-link" data-utility="Log out" title="Log out">
+          <span class="nav-icon" aria-hidden="true">↪</span>
+          <span class="nav-label">Log out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Page Title & Search Bar -->
+      <div class="content-top-bar">
+        <h1 class="page-title">Product Overview</h1>
+        <form id="searchForm" class="search-bar">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by part name, number, or city..."
+            aria-label="Search parts"
+          />
+          <button type="submit" class="btn-primary">Search</button>
+        </form>
+      </div>
+
+      <!-- Filters & Actions -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label for="categoryFilter">Category:</label>
+          <select id="categoryFilter">
+            <option value="All">All</option>
+            <option value="HVAC">HVAC</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Washing Machine">Washing Machine</option>
+            <option value="Refrigerator">Refrigerator</option>
+            <option value="Engine">Engine</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="statusFilter">Status:</label>
+          <select id="statusFilter">
+            <option value="All">All</option>
+            <option value="Available">Available</option>
+            <option value="Low Stock">Low Stock</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="gradeFilter">Grade:</label>
+          <select id="gradeFilter">
+            <option value="All">All</option>
+            <option value="Grade A">Grade A</option>
+            <option value="Grade B">Grade B</option>
+          </select>
+        </div>
+
+        <div class="filter-actions">
+          <button type="button" id="sortBtn" class="btn-sort" data-order="none">Sort: Price</button>
+          <button type="button" id="resetBtn" class="btn-reset">Reset</button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <section id="productGrid" class="product-grid" aria-live="polite"></section>
+
+      <!-- Pagination -->
+      <div id="pagination" class="pagination"></div>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-brand">
+      <span class="sidebar-brand-box"></span>
+      <span>REVIVE</span>
+    </div>
+    <div class="footer-links">
+      <span>&copy; 2026 REVIVE</span>
+      <span>|</span>
+      <span>All rights reserved</span>
+      <span>|</span>
+      <a href="#help">Help</a>
+      <span>|</span>
+      <a href="#privacy">Privacy Policy</a>
+      <span>|</span>
+      <a href="#terms">Terms of Use</a>
+    </div>
+    <div class="footer-spacer"></div>
+  </footer>
+
+  <!-- Product Details Modal -->
+  <div id="detailsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button type="button" id="closeModalBtn" class="modal-close" aria-label="Close">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer Modal -->
+  <div id="cartModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button type="button" id="closeCartBtn" class="modal-close" aria-label="Close">&times;</button>
+      <h2 class="modal-title">Selected RFQ Cart</h2>
+      <div id="cartItemsList" class="cart-items-list"></div>
+      <div class="cart-footer">
+        <div class="cart-total">Est. Total: ₹<span id="cartTotal">0</span></div>
+        <button type="button" id="checkoutBtn" class="btn-primary">Proceed to RFQ &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="shared-store.js"></script>
+  <script src="buyer-products.js"></script>
+</body>
+</html>
+
+
+
+
+

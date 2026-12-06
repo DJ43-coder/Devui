@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REVIVE | Dashboard</title>
+    <link rel="stylesheet" href="C:\Users\3240006\Desktop\Nov_12_Smart_Spare_Parts_and_Component_Lifecycle\src\ui\assets\theme.css">
+    <link rel="stylesheet" href="./dashboard.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <span class="brand-logo">R</span>
+        REVIVE
+    </div>
+</header>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <a class="nav-link">
+            <span class="brand-logo">I</span>
+                    <strong>Inventory Manager</strong>
+                </a>
+        <a class="nav-link active" href="dashboard.html">▦ Dashboard</a>
+        <a class="nav-link" href="#">▤ View Inventory</a>
+        <a class="nav-link" href="#">＋ Add / Update Stock</a>
+        <a class="nav-link" href="knowledge-base.html">◈ Products & KB</a>
+        <a class="nav-link" href="#">▥ Analytics</a>
+
+        <div class="sidebar-bottom">
+            <a class="nav-link" href="#">? Help & Support</a>
+            <a class="nav-link" href="#">⚙ Settings</a>
+            <a class="nav-link" href="login.html">↪ Log out</a>
+        </div>
+    </aside>
+
+    <main class="main-content" id="dashboardContent">
+
+        <div class="page-heading">
+            <div>
+                <h2>Inventory Overview</h2>
+                <p>Monitor your spare parts inventory and lifecycle.</p>
+            </div>
+            <button class="btn-primary">+ Add Spare Part</button>
+        </div>
+
+        <input class="dashboard-search"
+            type="search"
+            placeholder="Search by part number, part name or appliance model">
+
+        <section class="metrics-grid">
+
+            <div class="metric-card">
+                <span>Total Spare Parts</span>
+                <h2>1,420</h2>
+            </div>
+
+            <div class="metric-card">
+                <span>Inventory Value</span>
+                <h2>₹18.6L</h2>
+            </div>
+
+            <div class="metric-card">
+                <span>Available for Sale</span>
+                <h2>890</h2>
+            </div>
+
+            <div class="metric-card alert-card">
+                <span>Low Stock Alerts</span>
+                <h2>14</h2>
+            </div>
+
+        </section>
+
+        <section class="dashboard-widgets">
+
+            <div class="card">
+                <h3>Lifecycle Pipeline</h3>
+
+                <div class="pipeline">
+                    <div>Received <b>120</b></div>
+                    <div>Processed <b>95</b></div>
+                    <div>Approved <b>210</b></div>
+                    <div>Available <b>890</b></div>
+                    <div>Published <b>640</b></div>
+                    <div>Sold <b>1,150</b></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Inventory Aging</h3>
+
+                <div class="aging-bars">
+                    <div style="height:85%"></div>
+                    <div style="height:70%"></div>
+                    <div style="height:55%"></div>
+                    <div style="height:30%"></div>
+                </div>
+
+                <div class="aging-labels">
+                    <span>0-30d</span>
+                    <span>31-60d</span>
+                    <span>61-90d</span>
+                    <span>90+d</span>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="card inventory-table">
+            <h3>Spare Parts Table</h3>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Part Number</th>
+                            <th>Part Name</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Quantity</th>
+                            <th>Unit Price</th>
+                            <th>Location</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="inventoryRows">
+                        <tr>
+                            <td>4020351</td>
+                            <td>Part Name</td>
+                            <td>Products</td>
+                            <td>Available</td>
+                            <td>30</td>
+                            <td>₹100</td>
+                            <td>FRBA V</td>
+                            <td><button class="table-btn">View</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>4020012</td>
+                            <td>Part Name</td>
+                            <td>Products</td>
+                            <td>In Stock</td>
+                            <td>20</td>
+                            <td>₹80</td>
+                            <td>FPEC7</td>
+                            <td><button class="table-btn">View</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>4033339</td>
+                            <td>Part Name</td>
+                            <td>Products</td>
+                            <td>Low Stock</td>
+                            <td>10</td>
+                            <td>₹50</td>
+                            <td>FPEC7</td>
+                            <td><button class="table-btn">View</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Knowledge Base floating icon -->
+    <button id="kbLauncher" class="kb-launcher"
+        title="Knowledge Base" aria-label="Open Knowledge Base">
+        <span>▤</span>
+    </button>
+
+    <!-- Knowledge Base slider -->
+    <aside id="kbPanel" class="kb-panel">
+
+        <div class="kb-header">
+            <button id="kbCollapse" class="panel-icon">‹</button>
+
+            <div>
+                <h3>Knowledge Base</h3>
+                <small>Guides and technical references</small>
+            </div>
+
+            <button id="kbClose" class="panel-icon">×</button>
+        </div>
+
+        <div class="kb-body">
+
+            <div class="kb-search">
+                <input type="search" placeholder="Search Knowledge...">
+                <button class="btn-primary">Search</button>
+            </div>
+
+            <div class="kb-filters">
+                <select><option>Category</option></select>
+                <select><option>Product</option></select>
+                <select><option>Role</option></select>
+            </div>
+
+            <h4>Knowledge Sections</h4>
+
+            <div class="kb-section-list">
+                <button>Procedures <span>›</span></button>
+                <button>Work Instructions <span>›</span></button>
+                <button>Dismantling Guides <span>›</span></button>
+                <button>Quality Standards <span>›</span></button>
+                <button>Testing Methods <span>›</span></button>
+                <button>Recovery History <span>›</span></button>
+                <button>Troubleshooting <span>›</span></button>
+                <button>FAQ & Reference Documents <span>›</span></button>
+            </div>
+
+            <h4>Recent Articles</h4>
+
+            <div class="kb-article">
+                <b>Motor Dismantling SOP</b>
+                <small>Procedure | Updated 2 days ago</small>
+                <a href="knowledge-base.html">View Details →</a>
+            </div>
+
+            <div class="kb-article">
+                <b>PCB Inspection Checklist</b>
+                <small>Quality | Updated yesterday</small>
+                <a href="knowledge-base.html">View Details →</a>
+            </div>
+
+            <a class="full-kb-link" href="knowledge-base.html">
+                Open Full Knowledge Base →
+            </a>
+
+        </div>
+
+        <button id="kbExpand" class="expand-control">
+            Expand Knowledge Base
+        </button>
+
+    </aside>
+
+    <div id="kbOverlay" class="kb-overlay"></div>
+
+</div>
+
+<footer class="footer">
+    © <span class="current-year"></span> REVIVE |
+    All rights reserved | Help | Privacy Policy | Terms of Use
+</footer>
+
+<script src="/src/ui/assets/theme.js"></script>
+<script src="./dashboard.js"></script>
+</body>
+</html>
+

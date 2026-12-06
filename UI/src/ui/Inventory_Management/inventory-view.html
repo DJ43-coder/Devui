@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory Overview | Spare Parts Recovery</title>
+  <link rel="stylesheet" href="inventory-view.css">
+  <script src="inventory-view.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="inventory-view.html"><span class="brand-mark">SP</span><span><strong>REVIVE</strong><small>Inventory Portal</small></span></a>
+      <div class="nav-caption">INVENTORY</div>
+      <a class="nav-link active" href="inventory-view.html"><span>▦</span> Inventory overview</a>
+      <a class="nav-link" href="inventory-manage.html"><span>＋</span> Add spare part</a>
+      <div class="sidebar-note"><strong>Inventory workspace</strong><p>Manage certified recovered parts, stock levels and warehouse locations.</p></div>
+      <div class="sidebar-footer"><span class="avatar">IM</span><span><strong>Inventory Manager</strong><small>Local demo workspace</small></span></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><span class="eyebrow">Dashboard / Inventory Overview</span><h1>Inventory overview</h1></div><a class="button primary" href="inventory-manage.html">＋ Add spare part</a></header>
+      <section class="content">
+        <div class="welcome-row"><div><h2>Stock control</h2><p>Monitor certified parts available for resale.</p></div><span class="sync-label"><i></i> Saved in this browser</span></div>
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <section class="panel">
+          <div class="panel-heading"><div><h2>Inventory records</h2><p id="recordCount">All registered spare parts</p></div><a class="button secondary" href="inventory-manage.html">Manage inventory</a></div>
+          <div class="toolbar">
+            <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search part number, name or warehouse..."></label>
+            <select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option>Available</option><option>Low Stock</option><option>Out of Stock</option><option>Inactive</option></select>
+            <select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option></select>
+            <select id="sortSelect" aria-label="Sort inventory"><option value="updated-desc">Recently updated</option><option value="name-asc">Part name A–Z</option><option value="quantity-asc">Quantity: low to high</option><option value="price-desc">Price: high to low</option></select>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>PART</th><th>CATEGORY</th><th>CERTIFICATION</th><th>QUANTITY</th><th>AVAILABLE</th><th>WAREHOUSE</th><th>UNIT PRICE</th><th>STATUS</th><th></th></tr></thead><tbody id="inventoryTable"></tbody></table></div>
+          <div class="table-footer"><span id="pageInfo"></span><div class="pagination"><button id="prevPage" class="icon-button" aria-label="Previous page">‹</button><button id="nextPage" class="icon-button" aria-label="Next page">›</button></div></div>
+        </section>
+        <p class="footnote">Only certified spare parts should be listed for resale. This frontend demo stores records in browser Local Storage.</p>
+        <footer class="app-footer">© 2026 REVIVE | All rights reserved <span>Help</span><span>Privacy Policy</span><span>Terms of Use</span></footer>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

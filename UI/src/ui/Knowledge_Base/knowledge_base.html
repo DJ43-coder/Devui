@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REVIVE | Knowledge Base</title>
+    <link rel="stylesheet" href="./knowledge_base.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-logo">R</div>
+            <span>REVIVE</span>
+        </div>
+
+        <div class="header-right">
+            
+        </div>
+    </header>
+
+    <!-- DASHBOARD LAYOUT -->
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <nav class="sidebar-menu">
+                <a class="nav-link">
+                    <strong>Inventory Manager</strong>
+                    <small>Full Name</small>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>▤</span> View Inventory
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>＋</span> Add / Update Stock
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>▣</span> Products
+                </a>
+
+                <a href="#" class="nav-link active">
+                    <span>▧</span> Knowledge Base
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>▥</span> Analytics
+                </a>
+            </nav>
+
+            <nav class="sidebar-bottom">
+                <a href="#" class="nav-link">
+                    <span>?</span> Help & Support
+                </a>
+                <a href="#" class="nav-link">
+                    <span>⚙</span> Settings
+                </a>
+                <a href="#" class="nav-link">
+                    <span>⇥</span> Log Out
+                </a>
+            </nav>
+        </aside>
+
+        <!-- MAIN WORKSPACE -->
+        <main class="main-content compact" id="mainContent">
+
+            <!-- PAGE HEADING -->
+            <section class="page-heading">
+                <div class="heading-left">
+                    <h1>Knowledge Base</h1>
+                    <p>
+                        Access technical documentation, testing procedures,
+                        historical cases and component-related knowledge.
+                    </p>
+                </div>
+
+                <div class="heading-actions">
+
+                    <button class="btn-primary" id="addKnowledgeBtn">
+                        + Add Knowledge
+                    </button>
+                </div>
+            </section>
+
+            <!-- OVERVIEW CARDS -->
+            <section class="overview-grid">
+
+                <div class="overview-card">
+                    <div class="overview-icon">▤</div>
+                    <div>
+                        <p>Total Articles</p>
+                        <h2 id="totalArticles">248</h2>
+                        <small>Knowledge records</small>
+                    </div>
+                </div>
+
+                <div class="overview-card">
+                    <div class="overview-icon">⚙</div>
+                    <div>
+                        <p>Technical Guides</p>
+                        <h2>86</h2>
+                        <small>Procedures and testing</small>
+                    </div>
+                </div>
+
+                <div class="overview-card">
+                    <div class="overview-icon">◷</div>
+                    <div>
+                        <p>Historical Cases</p>
+                        <h2>72</h2>
+                        <small>Previously documented cases</small>
+                    </div>
+                </div>
+
+                <div class="overview-card">
+                    <div class="overview-icon">!</div>
+                    <div>
+                        <p>Failure Patterns</p>
+                        <h2>35</h2>
+                        <small>Recorded failure information</small>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- SEARCH AND FILTERS -->
+            <section class="search-section">
+
+                <div class="search-box">
+                    <span class="search-icon">⌕</span>
+
+                    <input
+                        type="search"
+                        id="knowledgeSearch"
+                        placeholder="Search by article title, part number, model or keyword..."
+                    >
+
+                    <button class="btn-primary" id="searchBtn">
+                        Search
+                    </button>
+                </div>
+
+                <div class="filter-controls">
+
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="procedures">Dismantling Guides</option>
+                        <option value="testing">Testing Guides</option>
+                        <option value="decision">Decision Repository</option>
+                        <option value="history">Historical Cases</option>
+                        <option value="failure">Failure Patterns</option>
+                        <option value="best">Best Practices</option>
+                    </select>
+
+                    <select id="dateFilter">
+                        <option value="all">All Dates</option>
+                        <option value="recent">Last 30 Days</option>
+                        <option value="updated">Last 90 Days</option>
+                    </select>
+
+                    <select id="sortFilter">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="az">Title A - Z</option>
+                    </select>
+
+                    <button class="btn-outline" id="resetFilters">
+                        Reset Filters
+                    </button>
+
+                </div>
+            </section>
+
+            <!-- KNOWLEDGE CATEGORIES -->
+            <section class="category-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Knowledge Categories</h2>
+                        <p>Browse knowledge based on its type.</p>
+                    </div>
+
+                    <button class="text-button" id="viewAllCategories">
+                        View All
+                    </button>
+                </div>
+
+                <div class="category-grid">
+
+                    <button class="category-card" data-category="procedures">
+                        <div class="category-icon">⚙</div>
+                        <div class="category-info">
+                            <h3>Dismantling Guides</h3>
+                            <p>Component dismantling and handling procedures.</p>
+                            <span>42 Articles</span>
+                        </div>
+                        <span class="category-arrow">›</span>
+                    </button>
+
+                    <button class="category-card" data-category="testing">
+                        <div class="category-icon">✓</div>
+                        <div class="category-info">
+                            <h3>Testing Guides</h3>
+                            <p>Inspection and component testing procedures.</p>
+                            <span>44 Articles</span>
+                        </div>
+                        <span class="category-arrow">›</span>
+                    </button>
+
+                    <button class="category-card" data-category="decision">
+                        <div class="category-icon">◇</div>
+                        <div class="category-info">
+                            <h3>Decision Repository</h3>
+                            <p>Reference information for component decisions.</p>
+                            <span>28 Articles</span>
+                        </div>
+                        <span class="category-arrow">›</span>
+                    </button>
+
+                    <button class="category-card" data-category="history">
+                        <div class="category-icon">◷</div>
+                        <div class="category-info">
+                            <h3>Historical Cases</h3>
+                            <p>Previous repair and reuse case records.</p>
+                            <span>72 Articles</span>
+                        </div>
+                        <span class="category-arrow">›</span>
+                    </button>
+
+                    <button class="category-card" data-category="failure">
+                        <div class="category-icon">!</div>
+                        <div class="category-info">
+                            <h3>Failure Patterns</h3>
+                            <p>Documented failures and their causes.</p>
+                            <span>35 Articles</span>
+                        </div>
+                        <span class="category-arrow">›</span>
+                    </button>
+
+                    <button class="category-card" data-category="best">
+                        <div class="category-icon">★</div>
+                        <div class="category-info">
+                            <h3>Best Practices</h3>
+                            <p>Recommended handling and inspection practices.</p>
+                            <span>27 Articles</span>
+                        </div>
+                        <span class="category-arrow">›</span>
+                    </button>
+
+                </div>
+            </section>
+
+            <!-- KNOWLEDGE REPOSITORY -->
+            <section class="repository-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Knowledge Repository</h2>
+                        <p>Browse and access documented knowledge records.</p>
+                    </div>
+
+                    <span class="result-count" id="resultCount">
+                        Showing 6 records
+                    </span>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table class="knowledge-table">
+
+                        <thead>
+                            <tr>
+                                <th>Article Title</th>
+                                <th>Category</th>
+                                <th>Part Number</th>
+                                <th>Model</th>
+                                <th>Date Added</th>
+                                <th>Author</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="knowledgeTableBody">
+
+                            <tr
+                                data-title="Router power supply testing"
+                                data-category="testing"
+                                data-date="2026-11-28"
+                                data-keywords="router voltage power supply electrical testing"
+                                data-description="Testing procedure for router power supply components, including voltage inspection and safety checks.">
+
+                                <td>
+                                    <strong>Router Power Supply Testing</strong>
+                                    <small>Voltage and electrical inspection</small>
+                                </td>
+                                <td><span class="status-badge testing">Testing Guide</span></td>
+                                <td>PSU-102</td>
+                                <td>Router X200</td>
+                                <td>28 Nov 2026</td>
+                                <td>Admin</td>
+                                <td><button class="view-btn">View</button></td>
+                            </tr>
+
+                            <tr
+                                data-title="Component failure analysis"
+                                data-category="failure"
+                                data-date="2026-11-25"
+                                data-keywords="failure damaged component analysis overheating"
+                                data-description="Documented component failure symptoms, possible causes and inspection recommendations.">
+
+                                <td>
+                                    <strong>Component Failure Analysis</strong>
+                                    <small>Common component failure symptoms</small>
+                                </td>
+                                <td><span class="status-badge failure">Failure Pattern</span></td>
+                                <td>CP-204</td>
+                                <td>Router X200</td>
+                                <td>25 Nov 2026</td>
+                                <td>Admin</td>
+                                <td><button class="view-btn">View</button></td>
+                            </tr>
+
+                            <tr
+                                data-title="PCB dismantling procedure"
+                                data-category="procedures"
+                                data-date="2026-11-20"
+                                data-keywords="pcb dismantling handling procedure circuit board"
+                                data-description="Step-by-step procedure for safely dismantling and handling printed circuit boards.">
+
+                                <td>
+                                    <strong>PCB Dismantling Procedure</strong>
+                                    <small>Safe component removal instructions</small>
+                                </td>
+                                <td><span class="status-badge procedures">Dismantling Guide</span></td>
+                                <td>PCB-301</td>
+                                <td>Set-top Box A1</td>
+                                <td>20 Nov 2026</td>
+                                <td>Admin</td>
+                                <td><button class="view-btn">View</button></td>
+                            </tr>
+
+                            <tr
+                                data-title="Component reuse assessment"
+                                data-category="decision"
+                                data-date="2026-11-15"
+                                data-keywords="reuse condition inspection remaining life decision"
+                                data-description="Reference criteria for evaluating component condition and suitability for reuse.">
+
+                                <td>
+                                    <strong>Component Reuse Assessment</strong>
+                                    <small>Condition and reuse evaluation</small>
+                                </td>
+                                <td><span class="status-badge decision">Decision Repository</span></td>
+                                <td>CP-110</td>
+                                <td>Router X100</td>
+                                <td>15 Nov 2026</td>
+                                <td>Admin</td>
+                                <td><button class="view-btn">View</button></td>
+                            </tr>
+
+                            <tr
+                                data-title="Previous router repair case"
+                                data-category="history"
+                                data-date="2026-11-10"
+                                data-keywords="historical repair router previous case replacement"
+                                data-description="Historical record of a router repair, including the reported issue and repair outcome.">
+
+                                <td>
+                                    <strong>Previous Router Repair Case</strong>
+                                    <small>Historical repair documentation</small>
+                                </td>
+                                <td><span class="status-badge history">Historical Case</span></td>
+                                <td>RT-401</td>
+                                <td>Router X100</td>
+                                <td>10 Nov 2026</td>
+                                <td>Admin</td>
+                                <td><button class="view-btn">View</button></td>
+                            </tr>
+
+                            <tr
+                                data-title="Component inspection best practices"
+                                data-category="best"
+                                data-date="2026-11-05"
+                                data-keywords="best practices inspection component handling quality"
+                                data-description="Recommended practices for visual inspection, component handling and quality checks.">
+
+                                <td>
+                                    <strong>Component Inspection Best Practices</strong>
+                                    <small>Inspection and quality guidelines</small>
+                                </td>
+                                <td><span class="status-badge best">Best Practices</span></td>
+                                <td>CP-501</td>
+                                <td>General</td>
+                                <td>05 Nov 2026</td>
+                                <td>Admin</td>
+                                <td><button class="view-btn">View</button></td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                    <div class="empty-state" id="emptyState" hidden>
+                        No knowledge records found. Try changing your search or filters.
+                    </div>
+
+                </div>
+
+                <div class="pagination">
+                    <span id="paginationInfo">Showing 6 of 6 records</span>
+
+                    <div>
+                        <button class="page-btn" disabled>‹</button>
+                        <button class="page-btn current">1</button>
+                        <button class="page-btn" disabled>›</button>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- RECENTLY ADDED -->
+            <section class="recent-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Recently Added Knowledge</h2>
+                        <p>Quick access to recently documented information.</p>
+                    </div>
+
+                    <button class="text-button" id="viewAllRecent">
+                        View Repository
+                    </button>
+                </div>
+
+                <div class="recent-grid">
+
+                    <article class="recent-card">
+                        <span class="status-badge testing">Testing Guide</span>
+                        <h3>Router Power Supply Testing</h3>
+                        <p>Voltage inspection and electrical testing procedure.</p>
+                        <div class="recent-meta">
+                            <span>28 Nov 2026</span>
+                            <button class="recent-view" data-title="Router Power Supply Testing">
+                                View Details →
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="recent-card">
+                        <span class="status-badge failure">Failure Pattern</span>
+                        <h3>Component Failure Analysis</h3>
+                        <p>Common component failure symptoms and causes.</p>
+                        <div class="recent-meta">
+                            <span>25 Nov 2026</span>
+                            <button class="recent-view" data-title="Component Failure Analysis">
+                                View Details →
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="recent-card">
+                        <span class="status-badge procedures">Dismantling Guide</span>
+                        <h3>PCB Dismantling Procedure</h3>
+                        <p>Safe dismantling and handling instructions.</p>
+                        <div class="recent-meta">
+                            <span>20 Nov 2026</span>
+                            <button class="recent-view" data-title="PCB Dismantling Procedure">
+                                View Details →
+                            </button>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        © 2026 REVIVE | All rights reserved |
+        Help | Privacy Policy | Terms of Use
+    </footer>
+
+
+    <!-- ADD KNOWLEDGE MODAL -->
+    <div class="modal-overlay" id="addModal">
+        <div class="modal">
+
+            <div class="modal-header">
+                <div>
+                    <span class="modal-kicker">KNOWLEDGE REPOSITORY</span>
+                    <h2>Add New Knowledge</h2>
+                    <p>Enter the information to create a knowledge record.</p>
+                </div>
+
+                <button class="modal-close" id="closeModal" type="button">×</button>
+            </div>
+
+            <form id="knowledgeForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+                        <label for="articleTitle">Article Title *</label>
+                        <input type="text" id="articleTitle" required
+                            placeholder="Enter article title">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="articleCategory">Category *</label>
+                        <select id="articleCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="procedures">Dismantling Guide</option>
+                            <option value="testing">Testing Guide</option>
+                            <option value="decision">Decision Repository</option>
+                            <option value="history">Historical Case</option>
+                            <option value="failure">Failure Pattern</option>
+                            <option value="best">Best Practices</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="articlePart">Part Number</label>
+                        <input type="text" id="articlePart"
+                            placeholder="Enter part number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="articleModel">Product / Model</label>
+                        <input type="text" id="articleModel"
+                            placeholder="Enter product model">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="articleAuthor">Author</label>
+                        <input type="text" id="articleAuthor"
+                            placeholder="Enter author name">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="articleDescription">Description *</label>
+                        <textarea id="articleDescription" required
+                            placeholder="Enter knowledge details and description"></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="articleKeywords">Keywords</label>
+                        <input type="text" id="articleKeywords"
+                            placeholder="Enter keywords separated by commas">
+                    </div>
+
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-outline" id="cancelModal">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="btn-primary">
+                        Save Knowledge
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+
+    <!-- VIEW KNOWLEDGE MODAL -->
+    <div class="modal-overlay" id="viewModal">
+        <div class="modal view-modal">
+
+            <div class="modal-header">
+                <div>
+                    <span class="modal-kicker">KNOWLEDGE DETAILS</span>
+                    <h2 id="viewTitle">Article Title</h2>
+                    <p id="viewCategory">Category</p>
+                </div>
+
+                <button class="modal-close" id="closeViewModal" type="button">
+                    ×
+                </button>
+            </div>
+
+            <div class="view-detail-grid">
+                <div>
+                    <label>Part Number</label>
+                    <p id="viewPart">-</p>
+                </div>
+
+                <div>
+                    <label>Product / Model</label>
+                    <p id="viewModel">-</p>
+                </div>
+
+                <div>
+                    <label>Author</label>
+                    <p id="viewAuthor">-</p>
+                </div>
+
+                <div>
+                    <label>Date Added</label>
+                    <p id="viewDate">-</p>
+                </div>
+            </div>
+
+            <div class="view-description">
+                <label>Description</label>
+                <p id="viewDescription"></p>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-primary" id="closeViewButton" type="button">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="./knowledge_base.js"></script>
+</body>
+</html>

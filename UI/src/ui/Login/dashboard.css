@@ -1,0 +1,389 @@
+
+.dashboard-layout {
+    display: flex;
+    min-height: calc(100vh - 125px);
+}
+
+.sidebar {
+    flex-shrink: 0;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.main-content {
+    position: relative;
+    overflow: hidden;
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 15px;
+}
+
+.page-heading h2 {
+    font-size: 22px;
+    margin-bottom: 7px;
+}
+
+.page-heading p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.dashboard-search {
+    width: 100%;
+    max-width: 650px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.metric-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 17px;
+    border-radius: 10px;
+}
+
+.metric-card span {
+    font-size: 12px;
+    color: var(--slate);
+}
+
+.metric-card h2 {
+    font-size: 24px;
+    margin-top: 10px;
+}
+
+.alert-card h2 {
+    color: var(--salmon);
+}
+
+.dashboard-widgets {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.dashboard-widgets h3,
+.inventory-table h3 {
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.pipeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.pipeline div {
+    background: var(--gold);
+    padding: 13px;
+    text-align: center;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.pipeline div:nth-child(2),
+.pipeline div:nth-child(4) {
+    background: var(--pumpkin);
+}
+
+.pipeline div:nth-child(3),
+.pipeline div:nth-child(5) {
+    background: var(--orange);
+    color: var(--white);
+}
+
+.pipeline div:nth-child(6) {
+    background: var(--alizarin);
+    color: var(--white);
+}
+
+.pipeline b {
+    display: block;
+    margin-top: 5px;
+}
+
+.aging-bars {
+    height: 130px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    border-bottom: 1px solid var(--border);
+}
+
+.aging-bars div {
+    width: 15%;
+    background: var(--pumpkin);
+    border-radius: 5px 5px 0 0;
+}
+
+.aging-bars div:nth-child(3) {
+    background: var(--orange);
+}
+
+.aging-bars div:nth-child(4) {
+    background: var(--salmon);
+}
+
+.aging-labels {
+    display: flex;
+    justify-content: space-around;
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.inventory-table {
+    margin-bottom: 20px;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: var(--offwhite);
+    color: var(--muted);
+}
+
+tr:hover {
+    background: var(--offwhite);
+}
+
+.table-btn {
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 5px 10px;
+    background: var(--white);
+    color: var(--orange);
+}
+
+/* Knowledge Base launcher */
+
+.kb-launcher {
+    position: fixed;
+    right: 15px;
+    top: 21%;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--orange);
+    color: var(--white);
+    border: 2px solid var(--white);
+    box-shadow: 0 4px 15px rgba(30,41,59,.15);
+    font-size: 21px;
+    z-index: 1000;
+}
+
+.kb-launcher:hover {
+    background: var(--apricot);
+}
+
+/* Right-side Knowledge Base panel */
+
+.kb-panel {
+    position: fixed;
+    top: 65px;
+    right: 0;
+    bottom: 60px;
+    width: 0;
+    background: var(--white);
+    z-index: 50;
+    border-left: 1px solid var(--border);
+    overflow: hidden;
+    transition: width .35s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.kb-panel.compact {
+    width: 30%;
+    min-width: 310px;
+}
+
+.kb-panel.expanded {
+    width: calc(100% - 225px);
+}
+
+.kb-header {
+    min-width: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 17px;
+    border-bottom: 1px solid var(--border);
+}
+
+.kb-header h3 {
+    font-size: 16px;
+}
+
+.kb-header small {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.panel-icon {
+    background: transparent;
+    border: none;
+    color: var(--slate);
+    font-size: 22px;
+    padding: 5px;
+}
+
+.kb-body {
+    min-width: 300px;
+    padding: 18px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.kb-search {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.kb-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+}
+
+.kb-filters {
+    display: flex;
+    gap: 7px;
+    margin-bottom: 22px;
+}
+
+.kb-filters select {
+    width: 33.33%;
+    min-width: 0;
+    padding: 8px 3px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+.kb-body h4 {
+    font-size: 13px;
+    margin: 17px 0 10px;
+}
+
+.kb-section-list {
+    display: grid;
+    gap: 7px;
+}
+
+.kb-section-list button {
+    background: var(--offwhite);
+    border: 1px solid var(--border);
+    padding: 12px;
+    text-align: left;
+    border-radius: 7px;
+    display: flex;
+    justify-content: space-between;
+    color: var(--dark);
+    font-size: 12px;
+}
+
+.kb-section-list button:hover {
+    border-color: var(--orange);
+}
+
+.kb-article {
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 9px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 12px;
+}
+
+.kb-article small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.full-kb-link {
+    display: block;
+    margin-top: 20px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.expand-control {
+    min-width: 300px;
+    border: none;
+    padding: 13px;
+    color: var(--white);
+    background: var(--orange);
+}
+
+.kb-overlay {
+    display: none;
+}
+
+@media(max-width: 768px) {
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-widgets {
+        grid-template-columns: 1fr;
+    }
+
+    .kb-panel.compact {
+        width: 75%;
+        min-width: 0;
+    }
+
+    .kb-panel.expanded {
+        width: calc(100% - 65px);
+    }
+
+    .kb-launcher {
+        right: 10px;
+        position: fixed;
+        bottom: 90px;
+        z-index: 1000;
+    }
+}
+
+

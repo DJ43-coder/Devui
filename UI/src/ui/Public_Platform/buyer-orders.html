@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REVIVE | Order &amp; Payment Details</title>
+  <link rel="stylesheet" href="buyer-orders.css" />
+</head>
+<body>
+  <div id="toastContainer"></div>
+
+  <div class="app-layout">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <a href="buyer-products.html" class="logo">REVIVE <span class="logo-sub">| Buyer Portal</span></a>
+        <div class="breadcrumb">Dashboard / Order &amp; Payment Details</div>
+      </div>
+      <div class="header-right">
+        <div class="user-badge">Customer | Kunal Electronics</div>
+      </div>
+    </header>
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-profile">
+          <img
+            src="https://ui-avatars.com/api/?name=Kunal+Electronics&background=E07139&color=fff&size=96"
+            alt="Buyer Avatar"
+            class="profile-avatar"
+          />
+          <div>
+            <div class="profile-name">Kunal Electronics</div>
+            <div class="profile-role">Customer</div>
+          </div>
+        </div>
+        <ul>
+          <li><a href="buyer-products.html">Dashboard</a></li>
+          <li><a href="buyer-rfq.html">RFQ &amp; Quotation</a></li>
+          <li class="active"><a href="buyer-orders.html">Order &amp; Payment Details</a></li>
+        </ul>
+      </div>
+
+      <ul class="sidebar-bottom-list">
+        <li><a href="#help" data-utility="Help &amp; Support">Help &amp; Support</a></li>
+        <li><a href="#settings" data-utility="Settings">Settings</a></li>
+        <li><a href="buyer-products.html" class="logout-item">Log out</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="page-header">
+        <h1>Order &amp; Payment Details</h1>
+        <p class="page-sub">Track active orders linked to your RFQs, inspect UTR payment status, and manage deliveries.</p>
+      </div>
+
+      <!-- KPI Cards -->
+      <section class="kpi-container">
+        <div class="kpi-card">
+          <h3>Total Orders</h3>
+          <span id="kpiTotal">0</span>
+        </div>
+        <div class="kpi-card">
+          <h3>Processing / Shipped</h3>
+          <span id="kpiActive">0</span>
+        </div>
+        <div class="kpi-card">
+          <h3>Delivered</h3>
+          <span id="kpiDelivered">0</span>
+        </div>
+        <div class="kpi-card">
+          <h3>Paid Amount</h3>
+          <span id="kpiPaidAmount">₹0</span>
+        </div>
+      </section>
+
+      <!-- Status Tabs -->
+      <div class="status-tabs">
+        <button type="button" class="order-tab active" data-tab="All">All Orders</button>
+        <button type="button" class="order-tab" data-tab="Processing">Processing</button>
+        <button type="button" class="order-tab" data-tab="Shipped">Shipped</button>
+        <button type="button" class="order-tab" data-tab="Delivered">Delivered</button>
+        <button type="button" class="order-tab" data-tab="Cancelled">Cancelled</button>
+      </div>
+
+      <!-- Search & Dropdown Filter -->
+      <div class="filter-card">
+        <input type="text" id="orderSearch" placeholder="Search by Order ID, RFQ ID, Seller, or UTR..." />
+        <select id="orderStatus">
+          <option value="">All Order Statuses</option>
+          <option value="Processing">Processing</option>
+          <option value="Shipped">Shipped</option>
+          <option value="Delivered">Delivered</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+      </div>
+
+      <!-- Orders & Payment Table -->
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>RFQ ID</th>
+              <th>Buyer</th>
+              <th>Seller</th>
+              <th>Order Value</th>
+              <th>Payment Status</th>
+              <th>Order Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="orderTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Order & Payment Detail Panel -->
+      <section id="orderDetailsSection" class="order-details hidden">
+        <div class="details-header">
+          <h2>Order &amp; Payment Breakdown — <span id="detailHeaderId"></span></h2>
+        </div>
+
+        <div class="details-grid">
+          <div>
+            <label>Order ID</label>
+            <p id="orderId">—</p>
+          </div>
+          <div>
+            <label>Linked RFQ ID</label>
+            <p id="orderRFQ">—</p>
+          </div>
+          <div>
+            <label>Buyer</label>
+            <p id="orderBuyer">—</p>
+          </div>
+          <div>
+            <label>Seller</label>
+            <p id="orderSeller">—</p>
+          </div>
+          <div>
+            <label>Order Value</label>
+            <p id="orderValue">—</p>
+          </div>
+          <div>
+            <label>Order Status</label>
+            <p id="orderStatusValue">—</p>
+          </div>
+          <div>
+            <label>Payment Status</label>
+            <p id="paymentStatusValue">—</p>
+          </div>
+          <div>
+            <label>Payment Method &amp; UTR</label>
+            <p id="paymentUtrValue">—</p>
+          </div>
+          <div>
+            <label>Invoice Number</label>
+            <p id="invoiceNumberValue">—</p>
+          </div>
+        </div>
+
+        <!-- Centered Advance Paid, Remaining Amount & Payment Progress -->
+        <div class="payment-highlight-box">
+          <div class="payment-highlight-grid">
+            <div class="highlight-stat">
+              <label>Advance / Paid Amount</label>
+              <p id="advancePaidValue">₹0</p>
+            </div>
+            <div class="highlight-stat">
+              <label>Remaining Amount</label>
+              <p id="remainingValue">₹0</p>
+            </div>
+            <div class="highlight-stat">
+              <label>Payment Progress</label>
+              <p id="paymentProgressValue">0%</p>
+            </div>
+          </div>
+
+          <div class="progress-bar-wrap">
+            <div id="paymentProgressBar" class="progress-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="detail-actions">
+          <button type="button" id="payNowBtn" class="btn-pay">Confirm UTR Payment</button>
+          <button type="button" id="viewInvoiceBtn" class="btn-secondary">View Proforma / Tax Invoice</button>
+          <button type="button" id="cancelOrderBtn" class="btn-danger">Cancel Order</button>
+        </div>
+
+        <!-- Payment Proof & Transaction ID Upload -->
+        <div class="payment-proof-card">
+          <h3>Advance / Seller Payment Submission</h3>
+          <p class="upload-desc">
+            Enter your Transaction ID / UTR paid to the seller and optionally upload NEFT / RTGS / UPI payment proof for Marketplace verification.
+          </p>
+
+          <div class="payment-summary">
+            <div>
+              <span>Total Amount</span>
+              <strong id="summaryTotalAmount">₹0</strong>
+            </div>
+            <div>
+              <span>Paid</span>
+              <strong id="summaryPaidAmount">₹0</strong>
+            </div>
+            <div>
+              <span>Remaining</span>
+              <strong id="summaryRemainingAmount">₹0</strong>
+            </div>
+          </div>
+
+          <div class="proof-form">
+            <label for="buyerTransactionId" class="form-label">Transaction ID / UTR Paid to Seller</label>
+            <input
+              type="text"
+              id="buyerTransactionId"
+              placeholder="Enter Transaction ID / UTR (e.g., UTR9876543210)"
+            />
+
+            <label for="buyerPaymentAmount" class="form-label">Amount Paid (₹) (Optional — updates paid amount)</label>
+            <input
+              type="number"
+              id="buyerPaymentAmount"
+              min="1"
+              step="any"
+              placeholder="Enter amount if adding a new payment"
+            />
+
+            <label for="paymentProofFile" class="form-label">Payment Proof Document (PDF / JPG / PNG)</label>
+            <input
+              type="file"
+              id="paymentProofFile"
+              accept=".pdf,.jpg,.jpeg,.png"
+            />
+
+            <textarea
+              id="paymentProofRemarks"
+              placeholder="Remarks (optional)"
+              rows="3"
+            ></textarea>
+
+            <button type="button" id="uploadProofBtn" class="btn-pay">
+              Submit Transaction ID &amp; Proof
+            </button>
+          </div>
+
+          <div id="uploadedProofInfo"></div>
+          <ul id="submittedTxnList" class="txn-history-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      &copy; 2026 REVIVE | All rights reserved |
+      <a href="buyer-products.html">Product Overview</a> |
+      <a href="buyer-rfq.html">RFQ &amp; Quotation</a>
+    </footer>
+  </div>
+
+  <script src="shared-store.js"></script>
+  <script src="buyer-orders.js"></script>
+</body>
+</html>
+

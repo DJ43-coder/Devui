@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Inventory | Spare Parts Recovery</title>
+  <link rel="stylesheet" href="inventory-manage.css"><script src="inventory-manage.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="inventory-view.html"><span class="brand-mark">SP</span><span><strong>REVIVE</strong><small>Inventory Portal</small></span></a>
+      <div class="nav-caption">INVENTORY</div>
+      <a class="nav-link" href="inventory-view.html"><span>▦</span> Inventory overview</a>
+      <a class="nav-link active" href="inventory-manage.html"><span>＋</span> Add spare part</a>
+      <div class="sidebar-note"><strong>Certified parts only</strong><p>Only inspected and certified spare parts can be made available for resale.</p></div>
+      <div class="sidebar-footer"><span class="avatar">IM</span><span><strong>Inventory Manager</strong><small>Local demo workspace</small></span></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><span class="eyebrow">Dashboard / Inventory / Manage</span><h1 id="pageTitle">Add spare part</h1></div><a class="button secondary" href="inventory-view.html">← Back to inventory</a></header>
+      <section class="content">
+        <div class="intro"><h2>Inventory registration</h2><p>Register a recovered component, assign its storage location and set resale pricing.</p></div>
+        <form id="inventoryForm" novalidate>
+          <input type="hidden" id="recordId">
+          <section class="form-panel"><div class="section-title"><span class="section-icon">01</span><div><h3>Part information</h3><p>Identify the recovered spare part.</p></div></div>
+            <div class="form-grid">
+              <label>Part number <b>*</b><input id="partNumber" required maxlength="40" placeholder="e.g. SP-1005"><small class="error" id="partNumberError"></small></label>
+              <label>Part name <b>*</b><input id="partName" required maxlength="100" placeholder="e.g. Hydraulic valve assembly"><small class="error" id="partNameError"></small></label>
+              <label>Category <b>*</b><select id="category" required><option value="">Select category</option><option>Hydraulics</option><option>Electrical</option><option>Mechanical</option><option>Pneumatics</option><option>Controls</option><option>Other</option></select><small class="error" id="categoryError"></small></label>
+              <label class="span-2">Description<textarea id="description" rows="3" maxlength="500" placeholder="Describe the part, model and relevant specifications..."></textarea></label>
+              <label>Image URL<input id="imageUrl" type="url" placeholder="https://example.com/part.jpg"><small class="hint">Optional public image URL.</small></label>
+            </div>
+          </section>
+          <section class="form-panel"><div class="section-title"><span class="section-icon">02</span><div><h3>Recovery & certification</h3><p>Capture recovery traceability and inspection approval.</p></div></div>
+            <div class="form-grid">
+              <label>Recovery source <b>*</b><select id="recoverySource" required><option value="">Select source</option><option>Returned Product</option><option>End-of-Life Product</option><option>Discontinued Machine</option><option>Decommissioned Equipment</option></select><small class="error" id="recoverySourceError"></small></label>
+              <label>Recovery date<input id="recoveryDate" type="date"></label>
+              <label>Source machine / product<input id="sourceMachine" placeholder="e.g. HX-400 Press"></label>
+              <label>Certification status <b>*</b><select id="certificationStatus" required><option value="">Select status</option><option>Certified</option><option>Pending</option><option>Rejected</option></select><small class="error" id="certificationStatusError"></small></label>
+              <label>Certification date<input id="certificationDate" type="date"></label>
+              <label>Inspector<input id="inspector" placeholder="Inspector name"></label>
+              <div class="notice span-2" id="certNotice">A part must be marked <strong>Certified</strong> before it can be set to Available for resale.</div>
+            </div>
+          </section>
+          <section class="form-panel"><div class="section-title"><span class="section-icon">03</span><div><h3>Stock & warehouse</h3><p>Set stock quantity, warehouse location and price.</p></div></div>
+            <div class="form-grid">
+              <label>Total quantity <b>*</b><input id="quantity" type="number" min="1" step="1" required placeholder="0"><small class="error" id="quantityError"></small></label>
+              <label>Reserved quantity<input id="reservedQty" type="number" min="0" step="1" value="0"><small class="hint">Cannot exceed total quantity.</small><small class="error" id="reservedQtyError"></small></label>
+              <label>Warehouse <b>*</b><select id="warehouse" required><option value="">Select warehouse</option><option>WH-01</option><option>WH-02</option><option>WH-03</option></select><small class="error" id="warehouseError"></small></label>
+              <label>Rack<input id="rack" placeholder="e.g. R-01"></label>
+              <label>Shelf<input id="shelf" placeholder="e.g. S-02"></label>
+              <label>Bin<input id="bin" placeholder="e.g. B-015"></label>
+              <label>Unit price (INR) <b>*</b><input id="price" type="number" min="0.01" step="0.01" required placeholder="0.00"><small class="error" id="priceError"></small></label>
+              <label>Inventory status<select id="status"><option>Available</option><option>Inactive</option></select><small class="hint">Availability is automatically restricted for uncertified parts.</small></label>
+            </div>
+          </section>
+          <div class="form-actions"><a class="button secondary" href="inventory-view.html">Cancel</a><button class="button primary" type="submit" id="saveButton">Save inventory record</button></div>
+        </form>
+        <footer class="app-footer">© 2026 REVIVE | All rights reserved <span>Help</span><span>Privacy Policy</span><span>Terms of Use</span></footer>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
