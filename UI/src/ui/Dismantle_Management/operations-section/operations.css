@@ -1,0 +1,274 @@
+/* =========================================
+   Screen 1: Assigned Recovery Batches
+   operations-section/operations.css
+   ========================================= */
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.page-subtitle {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.toggle-sidebar-btn {
+  padding: 6px 12px;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* ---------- Batch Cards Grid ---------- */
+.batch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.batch-card {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-slate);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.batch-card:hover {
+  border-color: var(--sunset-pumpkin);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.batch-card.is-selected {
+  border: 2px solid var(--sunset-spice);
+  background-color: rgba(247, 208, 138, 0.12);
+}
+
+.batch-card-id {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.batch-card-meta {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.batch-card .btn {
+  margin-top: 8px;
+  min-width: 120px;
+}
+
+/* ---------- Selected Batch Summary Banner ---------- */
+.selected-batch-banner {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-slate);
+  border-left: 4px solid var(--sunset-spice);
+  border-radius: var(--radius-md);
+  padding: 16px 24px;
+  margin-bottom: 24px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.banner-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--sunset-alizarin);
+  margin-bottom: 8px;
+}
+
+.banner-details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 32px;
+  font-size: 0.92rem;
+  color: var(--text-dark);
+}
+
+.banner-details strong {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* ---------- Products Table Card ---------- */
+.table-card {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-slate);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.products-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.products-table thead {
+  background-color: var(--bg-canvas);
+  border-bottom: 1px solid var(--border-slate);
+}
+
+.products-table th {
+  padding: 14px 18px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.products-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-slate);
+  color: var(--text-dark);
+  vertical-align: middle;
+}
+
+/* Strict UI Rule: Neutral row backgrounds only */
+.products-table tbody tr {
+  background-color: var(--bg-white);
+  transition: background-color 0.12s ease;
+}
+
+.products-table tbody tr:hover {
+  background-color: var(--bg-canvas);
+}
+
+.products-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.product-id-cell {
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.action-col {
+  text-align: right;
+}
+
+/* Progress bar inside Dismantling Progress cell */
+.progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 120px;
+}
+
+.progress-text {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  background-color: var(--border-slate);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--sunset-spice);
+  border-radius: 999px;
+}
+
+/* ---------- Pagination Footer ---------- */
+.table-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background-color: var(--bg-canvas);
+  border-top: 1px solid var(--border-slate);
+}
+
+.pagination-info {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.page-btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-white);
+  color: var(--text-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.page-btn:hover:not(:disabled) {
+  border-color: var(--sunset-spice);
+  color: var(--sunset-spice);
+}
+
+.page-btn.active {
+  background-color: var(--sunset-spice);
+  border-color: var(--sunset-spice);
+  color: var(--bg-white);
+}
+
+.page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .batch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .batch-grid {
+    grid-template-columns: 1fr;
+  }
+}

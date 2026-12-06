@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REVIVE | Assigned Component Batches</title>
+  <link rel="stylesheet" href="../shared/shared.css" />
+  <link rel="stylesheet" href="operations.css" />
+</head>
+<body>
+  <header id="app-topbar" class="topbar"></header>
+
+  <div class="app-layout">
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <div class="main-wrapper">
+      <main class="main-content">
+        <div class="page-header">
+          <h1 class="page-title">Assigned Component Batches</h1>
+          <span class="badge badge-progress" id="active-inspector-shift">Shift: Morning QC #04</span>
+        </div>
+
+        <section class="batch-cards-grid" id="batch-cards-container"></section>
+
+        <section class="selected-batch-banner card" id="selected-batch-banner">
+          <div>
+            <span class="banner-label">SELECTED BATCH</span>
+            <h2 id="banner-batch-id">BCH-2026-101</h2>
+          </div>
+          <div class="banner-meta">
+            <div><span>Product Type:</span> <strong id="banner-product-type">BLDC Motor Assembly</strong></div>
+            <div><span>Total Products:</span> <strong id="banner-total-products">12 Units</strong></div>
+          </div>
+        </section>
+
+        <section class="card table-card">
+          <div class="table-responsive">
+            <table class="qc-table">
+              <thead>
+                <tr>
+                  <th>Component ID</th>
+                  <th>Component Type</th>
+                  <th>Brand</th>
+                  <th>Progress</th>
+                  <th>Results</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="components-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="table-pagination" id="pagination-controls"></div>
+        </section>
+      </main>
+
+      <footer id="app-footer" class="app-footer"></footer>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="result-modal" hidden>
+    <div class="modal-card card">
+      <div class="modal-header">
+        <h3 id="modal-title">Inspection Summary</h3>
+        <button class="btn btn-secondary btn-sm" id="close-modal-btn">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="../shared/shell.js"></script>
+  <script src="operations.js"></script>
+</body>
+</html>

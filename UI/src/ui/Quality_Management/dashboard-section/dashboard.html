@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quality Inspector Home</title>
+  <link rel="stylesheet" href="../shared/shared.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <header id="app-topbar" class="topbar"></header>
+
+  <div class="app-layout">
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <div class="main-wrapper">
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Quality Inspector Overview</h1>
+            <p class="subtitle">Track assigned batches, 3-stage test progress, and daily inspection throughput</p>
+          </div>
+          <a href="../operations-section/operations.html" class="btn btn-primary">Open Assigned Batches</a>
+        </div>
+
+        <section class="kpi-grid" id="kpi-grid"></section>
+
+        <section class="dash-two-col">
+          <div class="card">
+            <h3 class="section-heading">3-Stage QC Workflow</h3>
+            <p class="section-sub">Standard inspection sequence per component unit</p>
+            <div class="stage-list">
+              <div class="stage-item">
+                <span class="stage-badge s1">STAGE 1</span>
+                <div>
+                  <strong>Visual Testing</strong>
+                  <p>Condition rating (1–5), physical damage check &amp; inspection notes</p>
+                </div>
+              </div>
+              <div class="stage-item">
+                <span class="stage-badge s2">STAGE 2</span>
+                <div>
+                  <strong>Functional Testing</strong>
+                  <p>RPM value, noise level (dB), heat generation (°C) &amp; pass/recalibrate/fail status</p>
+                </div>
+              </div>
+              <div class="stage-item">
+                <span class="stage-badge s3">STAGE 3</span>
+                <div>
+                  <strong>Electrical Testing</strong>
+                  <p>Voltage (V), resistance (Ω), continuity test &amp; insulation test</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="section-heading">Active Batch Queue</h3>
+            <p class="section-sub">Jump directly into batch inspection or testing</p>
+            <div class="queue-list" id="active-queue-list"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="app-footer" class="app-footer"></footer>
+    </div>
+  </div>
+
+  <script src="../shared/shell.js"></script>
+  <script src="../mocks/qc-mock-data.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

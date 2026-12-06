@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dismantling Workbench | REVIVE Inventory Portal</title>
+  <link rel="stylesheet" href="../shared/shared.css" />
+  <link rel="stylesheet" href="./workbench.css" />
+</head>
+<body>
+  <!-- Top Header Bar -->
+  <header class="topbar">
+    <a href="../dashboard-section/dashboard.html" class="topbar-brand">
+      <div class="brand-logo">R</div>
+      <div class="brand-title">REVIVE <span>| Inventory Portal</span></div>
+    </a>
+
+    <div class="topbar-center">Dismantling Technician</div>
+
+    <div class="topbar-user">
+      <div class="user-avatar">DT</div>
+      <div class="user-meta">
+        <span class="user-role">Dismantling Technician</span>
+        <span class="user-name" id="headerUserName">Aryan Srivastava</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="sidebar-profile">
+          <div class="user-avatar">DT</div>
+          <div class="user-meta">
+            <span class="user-role">Dismantling Technician</span>
+            <span class="user-name" id="sidebarUserName">Aryan Srivastava</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main Navigation">
+          <a href="../dashboard-section/dashboard.html" class="nav-link">
+            Dashboard
+          </a>
+          <a href="./operations.html" class="nav-link">
+            Assigned Batches
+          </a>
+          <a href="./workbench.html" class="nav-link active">
+            Dismantling Workbench
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <a href="../catalog-kb-section/kb-guides.html" class="nav-link">Help &amp; Support</a>
+        <a href="#settings" class="nav-link">Settings</a>
+        <a href="../auth-section/login.html" class="nav-link logout" id="logoutBtn">Log out</a>
+      </div>
+    </aside>
+
+    <!-- Main Content + Footer -->
+    <div class="main-wrapper">
+      <main class="main-content">
+        <!-- Page Header -->
+        <div class="page-header">
+          <div>
+            <h1>Dismantling Workbench</h1>
+            <p class="page-subtitle">Log recovered components, update part conditions, and record observations.</p>
+          </div>
+          <button
+            type="button"
+            class="btn btn-outline toggle-sidebar-btn"
+            id="toggleSidebarBtn"
+            title="Toggle Sidebar"
+            aria-label="Toggle Sidebar"
+          >
+            &laquo;
+          </button>
+        </div>
+
+        <!-- Product Information Card -->
+        <section class="product-info-card" aria-label="Product Information">
+          <div class="product-info-title">Product Information</div>
+          <div class="product-info-grid">
+            <div class="info-item">
+              <span class="info-label">Batch:</span>
+              <span class="info-value" id="infoBatchId">BATCH-WM-001</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Product:</span>
+              <span class="info-value" id="infoProduct">Washing Machine WM-500</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Assigned Date:</span>
+              <span class="info-value" id="infoAssignedDate">02-Dec-2026</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Status:</span>
+              <span class="badge badge-progress" id="infoStatusBadge">In Progress</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Components Table Card -->
+        <section class="table-card" aria-label="Component Breakdown">
+          <div class="table-responsive">
+            <table class="components-table">
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>BOM Level</th>
+                  <th>Spare Part ID</th>
+                  <th>Condition</th>
+                  <th class="action-col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="componentsTableBody">
+                <!-- Populated dynamically by workbench.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Footer -->
+          <div class="table-footer">
+            <span class="pagination-info" id="paginationInfo">Showing 0–0 of 0 components</span>
+            <div class="pagination-controls" id="paginationControls">
+              <!-- Populated dynamically by workbench.js -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Dismantling Observations & Notes -->
+        <section class="notes-card" aria-label="Dismantling Observations and Notes">
+          <div class="notes-layout">
+            <div class="notes-main">
+              <h2 class="notes-title">Dismantling Observations &amp; Notes</h2>
+              <div id="notesDisplay" class="notes-display"></div>
+              <textarea
+                id="notesTextarea"
+                class="notes-textarea hidden"
+                rows="4"
+                placeholder="Enter dismantling observations (one per line)..."
+              ></textarea>
+            </div>
+
+            <div class="notes-meta">
+              <div><strong>Author:</strong> <span id="noteAuthor">Technician A</span></div>
+              <div><strong>Timestamp:</strong> <span id="noteTimestamp">03-Dec-2026, 10:45 PM</span></div>
+            </div>
+          </div>
+
+          <div class="notes-actions">
+            <button type="button" class="btn btn-outline" id="editNoteBtn">Edit Note</button>
+            <button type="button" class="btn btn-primary hidden" id="saveNoteBtn">Save Note</button>
+            <button type="button" class="btn btn-outline hidden" id="cancelNoteBtn">Cancel</button>
+          </div>
+        </section>
+
+        <!-- Bottom Action Bar -->
+        <section class="workbench-action-bar" aria-label="Workbench Actions">
+          <div class="progress-pill" id="progressPill">
+            Progress: 6 / 10 Components Processed
+          </div>
+
+          <div class="action-buttons">
+            <button type="button" class="btn btn-outline" id="saveProgressBtn">
+              Save Progress
+            </button>
+            <button type="button" class="btn btn-secondary-warm" id="completeDismantlingBtn">
+              Complete Dismantling
+            </button>
+            <button type="button" class="btn btn-primary" id="proceedQcBtn">
+              Proceed To QC Submission
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <div class="footer-brand">
+          <div class="brand-logo" style="width:26px;height:26px;font-size:0.75rem;">R</div>
+          <span>&copy; 2026 REVIVE</span>
+        </div>
+        <div class="footer-links">
+          <span>All rights reserved</span>
+          <span>|</span>
+          <a href="#help">Help</a>
+          <span>|</span>
+          <a href="#privacy">Privacy Policy</a>
+          <span>|</span>
+          <a href="#terms">Terms of Use</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Update Component Modal -->
+  <div class="modal-overlay hidden" id="updateModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">Update Component</h3>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">&times;</button>
+      </div>
+      <form id="updateComponentForm" class="modal-body">
+        <input type="hidden" id="editComponentIndex" />
+
+        <div class="form-group">
+          <label for="editComponentName">Component</label>
+          <input type="text" id="editComponentName" readonly />
+        </div>
+
+        <div class="form-group">
+          <label for="editSparePartId">Spare Part ID</label>
+          <input type="text" id="editSparePartId" required />
+        </div>
+
+        <div class="form-group">
+          <label for="editCondition">Condition</label>
+          <select id="editCondition" required>
+            <option value="Pending">Pending</option>
+            <option value="Recovered">Recovered</option>
+            <option value="Damaged">Damaged</option>
+            <option value="Scrap">Scrap</option>
+          </select>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cancelModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast hidden" id="toastMessage" role="status" aria-live="polite"></div>
+
+  <script src="./workbench.js"></script>
+</body>
+</html>

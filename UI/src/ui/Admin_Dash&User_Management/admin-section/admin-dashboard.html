@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Dashboard | REVIVE</title>
+<link rel="stylesheet" href="../shared/shared.css"><link rel="stylesheet" href="admin-dashboard.css"></head>
+<body data-active="dashboard" data-title="Recovery Platform - Admin Dashboard">
+<div class="shell">
+<header id="shell-header"></header><aside id="shell-sidebar"></aside>
+<main class="content">
+  <section class="kpis" id="kpis"></section>
+  <section class="card lifecycle"><h2>Recovery Lifecycle</h2><ol class="flow" id="lifecycle"></ol></section>
+  <div class="two-col">
+    <section class="card"><h2>User Distribution</h2><div id="distribution"></div></section>
+    <section class="card"><h2>Pending Actions &amp; Alerts</h2><ul class="plain" id="pending"></ul></section>
+  </div>
+  <section class="card"><h2>Recent Platform Activity</h2><ul class="activity" id="activity"></ul></section>
+</main>
+<footer id="shell-footer"></footer>
+</div>
+<script src="../mocks/mock-data.js"></script><script src="../shared/api.js"></script>
+<script src="../shared/auth.js"></script><script src="../shared/shell.js"></script>
+<script src="admin-dashboard.js"></script>
+</body></html>

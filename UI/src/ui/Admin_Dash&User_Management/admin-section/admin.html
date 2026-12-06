@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>User Management | REVIVE</title>
+<link rel="stylesheet" href="../shared/shared.css"><link rel="stylesheet" href="admin.css"></head>
+<body data-active="users" data-title="Recovery Platform - User Management">
+<div class="shell">
+<header id="shell-header"></header><aside id="shell-sidebar"></aside>
+<main class="content">
+  <div id="banner" class="banner" role="status" hidden></div>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search users by ID, name or email..." aria-label="Search users">
+    <button class="btn" id="searchBtn" type="button">Search</button>
+    <select id="fRole" aria-label="Filter by role"><option value="">Role: All</option></select>
+    <select id="fStatus" aria-label="Filter by status"><option value="">Status: All</option><option>Active</option><option>Inactive</option></select>
+    <select id="fAct" aria-label="Filter by activation"><option value="">Activation: All</option><option>Activated</option><option>Pending</option><option>Expired</option><option>Failed</option><option>Not Activated</option></select>
+  </div>
+  <section class="card">
+    <h2>User List</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>User ID</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Activation</th><th>Action</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div class="pager" id="pager"></div>
+  </section>
+  <div class="two-col">
+    <section class="card"><h2>Role Summary</h2><ul class="plain" id="roleSummary"></ul></section>
+    <section class="card"><h2>Activation Status</h2><ul class="plain" id="actSummary"></ul></section>
+  </div>
+  <div class="center"><button class="btn btn-primary btn-lg" id="openCreate" type="button">Create User</button></div>
+</main>
+<footer id="shell-footer"></footer>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head"><h2 id="modalTitle">Create User</h2><button class="icon-btn" id="closeModal" type="button" aria-label="Close dialog">&times;</button></div>
+    <form id="userForm" novalidate>
+      <p class="hint">Each field unlocks once the one before it is filled in correctly.</p>
+      <h3>Personal Information</h3>
+      <div class="grid3">
+        <div class="field"><label for="firstName">First Name *</label><input id="firstName" name="firstName" autocomplete="off"><small class="err" id="err-firstName"></small></div>
+        <div class="field"><label for="lastName">Last Name *</label><input id="lastName" name="lastName" autocomplete="off"><small class="err" id="err-lastName"></small></div>
+        <div class="field"><label for="email">Email Address *</label><input id="email" name="email" type="email" autocomplete="off"><small class="err" id="err-email"></small></div>
+      </div>
+      <h3>Role &amp; Access</h3>
+      <div class="grid3">
+        <div class="field"><label for="role">Role *</label><select id="role" name="role"><option value="">Select Role</option></select><small class="err" id="err-role"></small></div>
+        <div class="field"><label for="department">Department *</label><select id="department" name="department"><option value="">Select Department</option></select><small class="err" id="err-department"></small></div>
+        <div class="field"><label for="location">Location</label><select id="location" name="location"><option value="">Select Location</option></select><small class="err" id="err-location"></small></div>
+      </div>
+      <div class="field" id="statusField" hidden><label for="status">Status</label><select id="status" name="status"><option>Active</option><option>Inactive</option></select></div>
+      <label class="check" id="sendRow"><input type="checkbox" id="sendEmail" checked> Send Activation Email</label>
+      <div class="actions">
+        <button class="btn" type="button" id="cancelBtn">Cancel</button>
+        <button class="btn" type="button" id="resetBtn">Reset</button>
+        <button class="btn btn-primary" type="submit" id="submitBtn">Create User</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script src="../mocks/mock-data.js"></script><script src="../shared/api.js"></script>
+<script src="../shared/auth.js"></script><script src="../shared/shell.js"></script>
+<script src="admin.js"></script>
+</body></html>

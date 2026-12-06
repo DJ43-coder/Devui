@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create Return Batch | REVIVE Inventory Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="create">
+    <div class="app">
+        <div class="main">
+            <main class="content">
+                <div class="page-head">
+                    <div>
+                        <h1>Create Return Batch</h1>
+                        <p>Import return records, validate product details and allocate dismantling work.</p>
+                    </div>
+                </div>
+                <ol class="stepper" id="stepper" style="list-style:none;margin:0 0 20px">
+                    <li class="step active"><span class="step-circle">1</span><span class="step-label">Import
+                            File</span></li>
+                    <li class="step"><span class="step-circle">2</span><span class="step-label">Validate Records</span>
+                    </li>
+                    <li class="step"><span class="step-circle">3</span><span class="step-label">Edit Details</span></li>
+                    <li class="step"><span class="step-circle">4</span><span class="step-label">Plan Packages</span>
+                    </li>
+                    <li class="step"><span class="step-circle">5</span><span class="step-label">Review &amp;
+                            Approve</span></li>
+                </ol>
+                <div class="card card-pad">
+                    <section class="panel show" data-panel="1">
+                        <div class="upload-layout">
+                            <div class="dropzone" id="dropzone">
+                                <div>Drag and Drop file here or</div>
+                                <button class="btn btn-primary" type="button" id="choose-btn">Choose File</button>
+                                <input type="file" id="file-input" accept=".csv,.xlsx,.xls" hidden>
+                                <div class="file-chip" id="file-chip"><span id="file-name"></span><button type="button"
+                                        id="file-clear" aria-label="Remove file">&times;</button></div>
+                            </div>
+                            <div class="upload-side">
+                                <div><strong>Supported Format</strong>
+                                    <ul>
+                                        <li>.CSV</li>
+                                        <li>.Excel (.xlsx / .xls)</li>
+                                    </ul>
+                                    <p><a href="#" id="template-link">Download Template for Reference</a></p>
+                                    <div class="msg err" id="upload-err"></div>
+                                </div>
+                                <div class="btn-row"><a class="btn btn-danger" href="batches.html">Cancel</a><button
+                                        class="btn btn-primary" type="button" id="upload-btn">Upload</button></div>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="panel" data-panel="2">
+                        <h2>Preview &amp; Validate</h2>
+                        <div class="batch-details form-grid">
+                            <div class="field"><label for="batch-customer">Customer Name <span
+                                        class="required">*</span></label><select id="batch-customer">
+                                    <option value="">Select customer</option>
+                                </select></div>
+                            <div class="field"><label for="batch-delivery">Return Delivery Date <span
+                                        class="required">*</span></label><input type="date" id="batch-delivery"></div>
+                            <div class="field"><label for="batch-category">Product Category</label><select
+                                    id="batch-category">
+                                    <option value="">Auto-detect from products</option>
+                                    <option>Air Conditioner</option>
+                                    <option>Refrigerator</option>
+                                    <option>Washing Machine</option>
+                                </select></div>
+                            <div class="field"><label for="batch-reference">Return Reference</label><input
+                                    id="batch-reference" placeholder="e.g. RTN-DEC-026"></div>
+                        </div>
+                        <div class="summary" id="summary"></div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Serial No</th>
+                                        <th>Product Type</th>
+                                        <th>Brand</th>
+                                        <th>Model</th>
+                                        <th>Condition</th>
+                                        <th class="num">Est. Value</th>
+                                        <th>Validation</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="preview-body"></tbody>
+                            </table>
+                        </div>
+                        <div class="wiz-actions"><button class="btn btn-outline" type="button"
+                                data-back>Back</button><button class="btn btn-primary" type="button"
+                                id="to-step3">Continue to Edit</button></div>
+                    </section>
+                    <section class="panel" data-panel="3">
+                        <h2>Edit Product Details</h2>
+                        <p style="color:var(--muted);margin-top:-8px">Review and edit any imported product field.
+                            Invalid or missing values are highlighted.</p>
+                        <div class="msg err" id="edit-err"></div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Serial No</th>
+                                        <th>Product Type</th>
+                                        <th>Brand</th>
+                                        <th>Model</th>
+                                        <th>Condition</th>
+                                        <th>Est. Value (₹)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="edit-body"></tbody>
+                            </table>
+                        </div>
+                        <div class="wiz-actions"><button class="btn btn-outline" type="button"
+                                data-back>Back</button><button class="btn btn-primary" type="button" id="to-step4">Save
+                                &amp; Continue</button></div>
+                    </section>
+                    <section class="panel" data-panel="4">
+                        <h2>Package Planning</h2>
+                        <div class="form-grid">
+                            <div class="field"><label for="wp-priority">Priority</label><select id="wp-priority">
+                                    <option>Normal</option>
+                                    <option>High</option>
+                                    <option>Low</option>
+                                </select></div>
+                            <div class="field"><label for="wp-due">Target Completion Date</label><input type="date"
+                                    id="wp-due"></div>
+                            <div class="field"><label for="package-size">Approx. Products per Package <span
+                                        class="required">*</span></label><input id="package-size" type="number" min="1"
+                                    placeholder="e.g. 25"><small class="helper">The system will create packages
+                                    automatically.</small></div>
+                        </div>
+                        <div class="package-summary" id="package-summary"></div>
+                        <h2 style="font-size:16px">Generated Work Packages <span id="alloc-info"
+                                style="font-weight:400;color:var(--muted)"></span></h2>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Package</th>
+                                        <th class="num">Products</th>
+                                        <th>Suggested Technician</th>
+                                        <th>Coordinator Allocation</th>
+                                        <th>Skill</th>
+                                        <th>Availability</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="package-body"></tbody>
+                            </table>
+                        </div>
+                        <h2 style="font-size:16px;margin-top:22px">Technician Workload Summary</h2>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Technician</th>
+                                        <th>Skill</th>
+                                        <th>Current Load</th>
+                                        <th class="num">Assigned Units</th>
+                                        <th class="num">Remaining Capacity</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tech-body"></tbody>
+                            </table>
+                        </div>
+                        <div class="msg err" id="wp-err"></div>
+                        <div class="wiz-actions"><button class="btn btn-outline" type="button" data-back>Back</button>
+                            <div class="btn-row"><button class="btn btn-outline" type="button" id="auto-split">Reassign
+                                    Automatically</button><button class="btn btn-primary" type="button"
+                                    id="to-step5">Next: Review</button></div>
+                        </div>
+                    </section>
+                    <section class="panel" data-panel="5">
+                        <div id="review-view">
+                            <h2>Review &amp; Approve</h2>
+                            <div class="review-grid" id="review-grid"></div>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Technician</th>
+                                            <th>Skill</th>
+                                            <th class="num">Units</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="review-tech"></tbody>
+                                </table>
+                            </div>
+                            <h2 style="font-size:16px;margin-top:22px">Package Allocation Review</h2>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Package</th>
+                                            <th class="num">Products</th>
+                                            <th>Assigned Technician</th>
+                                            <th>Product Range</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="review-packages"></tbody>
+                                </table>
+                            </div>
+                            <div class="wiz-actions"><button class="btn btn-outline" type="button"
+                                    data-back>Back</button>
+                                <div class="btn-row"><button class="btn btn-outline" type="button" id="save-draft">Save
+                                        as Draft</button><button class="btn btn-primary" type="button"
+                                        id="approve">Approve &amp; Create Batch</button></div>
+                            </div>
+                        </div>
+                        <div class="success-box" id="success-view" hidden>
+                            <h2 id="success-title"></h2>
+                            <p id="success-text"></p>
+                            <div class="btn-row" style="justify-content:center;margin-top:16px"><a
+                                    class="btn btn-outline" href="create-batch.html">Create Another</a><a
+                                    class="btn btn-primary" href="batches.html">Go to Batches</a></div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

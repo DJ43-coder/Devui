@@ -1,0 +1,380 @@
+/* =========================================
+   REVIVE | Inventory Portal — Light Sunset Theme
+   Shared Layout Shell & Design Tokens
+   ========================================= */
+
+:root {
+  /* Light Sunset Palette */
+  --sunset-gold: #F7D08A;        /* Soft Highlight */
+  --sunset-pumpkin: #F3A072;     /* Secondary Warm */
+  --sunset-spice: #E07139;       /* Primary Action */
+  --sunset-apricot: #D34B24;     /* Hover / Mid-Deep */
+  --sunset-alizarin: #9D493E;    /* Grounded Accent */
+  --sunset-salmon: #AC3935;      /* Alert / Destructive */
+
+  /* Light Neutrals */
+  --bg-white: #FFFFFF;
+  --bg-canvas: #F8FAFC;
+  --border-slate: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  /* Text Neutrals */
+  --text-dark: #1E293B;
+  --text-body: #334155;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+
+  /* Layout Dimensions */
+  --header-height: 64px;
+  --sidebar-width: 248px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-dark);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Top Header Bar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-height);
+  background-color: var(--bg-white);
+  border-bottom: 1px solid var(--border-slate);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text-dark);
+}
+
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--sunset-gold), var(--sunset-spice));
+  color: var(--bg-white);
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: grid;
+  place-items: center;
+  letter-spacing: 0.5px;
+}
+
+.brand-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.brand-title span {
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.topbar-center {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-slate);
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-slate);
+  border-radius: var(--radius-md);
+  background: var(--bg-white);
+}
+
+.user-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: rgba(247, 208, 138, 0.35);
+  color: var(--sunset-alizarin);
+  font-weight: 700;
+  font-size: 0.8rem;
+  display: grid;
+  place-items: center;
+}
+
+.user-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.user-role {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.user-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+/* ---------- App Body Shell ---------- */
+.app-shell {
+  display: flex;
+  flex: 1;
+  min-height: calc(100vh - var(--header-height));
+}
+
+/* ---------- Left Sidebar ---------- */
+.sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  background-color: var(--bg-canvas);
+  border-right: 1px solid var(--border-slate);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 14px;
+  transition: width 0.2s ease, padding 0.2s ease;
+}
+
+.sidebar.collapsed {
+  width: 0;
+  padding: 0;
+  overflow: hidden;
+  border-right: none;
+}
+
+.sidebar-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 18px;
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-slate);
+  border-radius: var(--radius-md);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-body);
+  border-left: 3px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-link:hover {
+  background-color: var(--border-slate);
+  color: var(--text-dark);
+}
+
+.nav-link.active {
+  background-color: rgba(247, 208, 138, 0.25);
+  border-left-color: var(--sunset-spice);
+  color: var(--text-dark);
+  font-weight: 700;
+}
+
+.sidebar-bottom {
+  border-top: 1px solid var(--border-slate);
+  padding-top: 14px;
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-link.logout:hover {
+  background-color: rgba(172, 57, 53, 0.1);
+  color: var(--sunset-salmon);
+}
+
+/* ---------- Main Content + Footer ---------- */
+.main-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.main-content {
+  flex: 1;
+  padding: 28px 32px;
+}
+
+.app-footer {
+  background-color: var(--bg-white);
+  border-top: 1px solid var(--border-slate);
+  padding: 16px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--sunset-spice);
+  text-decoration: underline;
+}
+
+/* ---------- Shared Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-primary {
+  background-color: var(--sunset-spice);
+  color: var(--bg-white);
+}
+
+.btn-primary:hover {
+  background-color: var(--sunset-apricot);
+}
+
+.btn-outline {
+  background-color: var(--bg-white);
+  color: var(--text-dark);
+  border-color: var(--border-strong);
+}
+
+.btn-outline:hover {
+  border-color: var(--sunset-spice);
+  color: var(--sunset-spice);
+}
+
+/* ---------- Status & Safety Badges (Contrast Checked) ---------- */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-pending {
+  background-color: var(--sunset-gold);
+  color: var(--text-dark);
+}
+
+.badge-progress {
+  background-color: var(--sunset-pumpkin);
+  color: var(--text-dark);
+}
+
+.badge-completed {
+  background-color: var(--sunset-alizarin);
+  color: var(--bg-white);
+}
+
+.badge-hold {
+  background-color: var(--border-slate);
+  color: var(--text-secondary);
+}
+
+.badge-intact {
+  background-color: var(--bg-canvas);
+  color: var(--text-body);
+  border: 1px solid var(--border-strong);
+}
+
+.badge-damaged {
+  background-color: var(--sunset-spice);
+  color: var(--bg-white);
+}
+
+.badge-hazard {
+  background-color: var(--sunset-salmon);
+  color: var(--bg-white);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .topbar-center {
+    display: none;
+  }
+  .sidebar {
+    position: fixed;
+    top: var(--header-height);
+    bottom: 0;
+    left: 0;
+    z-index: 90;
+    box-shadow: var(--shadow-md);
+  }
+  .main-content {
+    padding: 20px 16px;
+  }
+}

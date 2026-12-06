@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard | REVIVE Inventory Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="dashboard">
+    <div class="app">
+        <div class="main">
+            <main class="content">
+                <section class="dashboard-intro">
+                    <div>
+                        <p class="eyebrow">INVENTORY OVERVIEW</p>
+                        <h1>Return operations</h1>
+                        <p class="intro-copy">Monitor returned products, package allocation and dismantling progress.
+                        </p>
+                    </div>
+                    <div class="intro-actions"><span class="last-sync">Last synced: <strong id="last-sync">Today, 09:42
+                                AM</strong></span><a class="btn btn-primary" href="create-batch.html">Create Batch</a>
+                    </div>
+                </section>
+                <section class="attention-strip" id="attention-strip"></section>
+                <div class="stats dashboard-stats" id="stats"></div>
+                <div class="dashboard-grid dashboard-grid-top">
+                    <section class="card card-pad pipeline-card">
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">RECOVERY PIPELINE</p>
+                                <h2>Batch progress at a glance</h2>
+                            </div><a href="batches.html">View all batches &rarr;</a>
+                        </div>
+                        <div class="pipeline" id="pipeline"></div>
+                    </section>
+                    <section class="card card-pad workload-card">
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">CAPACITY PLANNING</p>
+                                <h2>Technician workload</h2>
+                            </div><a href="create-batch.html">Plan work &rarr;</a>
+                        </div>
+                        <div id="workload"></div>
+                    </section>
+                </div>
+                <div class="dashboard-grid dashboard-grid-bottom">
+                    <section class="card card-pad">
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">ATTENTION QUEUE</p>
+                                <h2>What needs action</h2>
+                            </div><span class="section-note">Prioritized by urgency</span>
+                        </div>
+                        <div class="attention-list" id="attention-list"></div>
+                    </section>
+                    <section class="card card-pad">
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">RECENT ACTIVITY</p>
+                                <h2>Latest return batches</h2>
+                            </div><a href="batches.html">Open register &rarr;</a>
+                        </div>
+                        <div class="recent-list" id="recent-list"></div>
+                    </section>
+                </div>
+                <section class="card card-pad impact-card">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">CIRCULARITY PERFORMANCE</p>
+                            <h2>Recovery impact</h2>
+                        </div><span class="section-note">Current operating period</span>
+                    </div>
+                    <div class="impact-dashboard" id="impact-dashboard"></div>
+                </section>
+            </main>
+        </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>

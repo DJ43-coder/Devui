@@ -1,0 +1,86 @@
+/* ReCirc – shared styles: palette, header, sidebar, footer, buttons, pills */
+:root{
+  --gold:#F7D08A; --pumpkin:#F3A072; --spice:#E07139; --apricot:#D34B24; --alizarin:#9D493E; --salmon:#AC3935;
+  --white:#FFFFFF; --off:#F8FAFC; --border:#E2E8F0;
+  --ink:#1E293B; --body:#475569; --muted:#64748B; --link:#334155;
+  --font:"Segoe UI","Inter",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--white);font-size:14px;line-height:1.45}
+h1,h2,h3,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--apricot);outline-offset:2px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.app{display:grid;grid-template-columns:240px 1fr;grid-template-rows:64px 1fr auto;
+  grid-template-areas:"hdr hdr" "side main" "ftr ftr";min-height:100vh}
+.app.collapsed{grid-template-columns:68px 1fr}
+
+/* Header */
+.hdr{grid-area:hdr;display:grid;grid-template-columns:240px 1fr 240px;align-items:center;background:var(--white);
+  border-bottom:1px solid var(--border);padding-right:24px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 20px;text-decoration:none;color:var(--ink)}
+.logo{width:36px;height:36px;border-radius:50%;background:var(--spice);color:var(--white);display:grid;place-items:center;font-weight:700;font-size:15px}
+.brand b{font-size:17px;letter-spacing:.2px}
+.brand small{display:block;font-size:11px;color:var(--muted);margin-top:-2px}
+.portal-title{text-align:center;font-weight:600;font-size:15px;color:var(--ink)}
+
+/* Sidebar */
+.side{grid-area:side;background:var(--off);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:14px 0;overflow:hidden}
+.user{display:flex;align-items:center;gap:10px;padding:0 16px 14px;border-bottom:1px solid var(--border);margin-bottom:10px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--alizarin);color:var(--white);display:grid;place-items:center;font-weight:600;flex:none}
+.user small{display:block;color:var(--muted);font-size:12px}
+.user b{font-size:13.5px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a,.nav button{display:flex;align-items:center;gap:12px;padding:10px 16px;margin:0;border:0;border-left:3px solid transparent;
+  background:none;color:var(--link);text-decoration:none;cursor:pointer;text-align:left;width:100%;white-space:nowrap}
+.nav a:hover,.nav button:hover{background:var(--white)}
+.nav a.active{background:rgba(247,208,138,.25);border-left-color:var(--spice);color:var(--ink);font-weight:700}
+.nav.bottom{margin-top:auto;border-top:1px solid var(--border);padding-top:8px}
+.app.collapsed .user div,.app.collapsed .nav span{display:none}
+
+/* Footer */
+.ftr{grid-area:ftr;background:var(--off);border-top:1px solid var(--border);display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  padding:14px 24px;color:var(--muted);font-size:13px}
+.ftr .brand{padding:0;color:var(--muted)}
+.ftr .logo{width:26px;height:26px;font-size:11px}
+.ftr nav{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap}
+.ftr a{color:var(--muted);text-decoration:none}.ftr a:hover{color:var(--apricot);text-decoration:underline}
+
+/* Main */
+.main{grid-area:main;padding:24px 28px;min-width:0;position:relative}
+.icon-btn{width:30px;height:30px;border:1px solid var(--border);background:var(--white);border-radius:6px;cursor:pointer;color:var(--body)}
+.icon-btn:hover{border-color:var(--spice);color:var(--apricot)}
+
+/* Buttons & pills */
+.btn{border:0;border-radius:6px;padding:7px 16px;font-weight:600;cursor:pointer;background:var(--spice);color:var(--white);text-decoration:none;display:inline-block}
+.btn:hover{background:var(--apricot)}
+.btn.danger{background:var(--salmon)}.btn.danger:hover{background:var(--alizarin)}
+.btn:disabled{background:var(--border);color:var(--muted);cursor:not-allowed}
+.btn.sm{padding:4px 14px;font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;color:var(--ink);background:var(--gold)}
+.pill.pass{background:rgba(243,160,114,.35)}
+.pill.fail{background:var(--salmon);color:var(--white)}
+.pill.approved{background:var(--apricot);color:var(--white)}
+
+/* Table base */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{background:var(--off);text-align:left;font-weight:600;padding:10px 12px;border-bottom:1px solid var(--border);white-space:nowrap;color:var(--ink)}
+td{padding:10px 12px;border-bottom:1px solid var(--border);background:var(--white);color:var(--body)}
+tbody tr:hover td{background:var(--off)}
+tbody tr:last-child td{border-bottom:0}
+.pager{display:flex;gap:6px;justify-content:flex-end;align-items:center;margin-top:12px}
+.pager button{min-width:30px;height:30px;border:1px solid var(--border);background:var(--white);border-radius:6px;cursor:pointer}
+.pager button:hover:not(:disabled){border-color:var(--spice)}
+.pager button.on{background:var(--spice);border-color:var(--spice);color:var(--white);font-weight:600}
+.pager button:disabled{opacity:.4;cursor:default}
+.pager .count{margin-right:auto;color:var(--muted);font-size:13px}
+
+@media (max-width:900px){
+  .app,.app.collapsed{grid-template-columns:68px 1fr}
+  .hdr{grid-template-columns:auto 1fr}.hdr>:last-child{display:none}
+  .portal-title{font-size:13px}.brand small,.user div,.nav span{display:none}
+  .main{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

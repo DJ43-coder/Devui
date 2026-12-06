@@ -1,0 +1,6 @@
+h1{font-size:22px}
+.sub{color:var(--muted);margin:2px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{border:1px solid var(--border);border-top:4px solid var(--alizarin);border-radius:10px;padding:16px 18px;min-height:200px}
+.card h2{font-size:15px;margin:0 0 10px}
+.card p{color:var(--muted);text-align:center;margin-top:60px}

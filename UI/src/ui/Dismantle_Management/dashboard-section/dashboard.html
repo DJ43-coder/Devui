@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | REVIVE Inventory Portal</title>
+  <link rel="stylesheet" href="../shared/shared.css" />
+  <link rel="stylesheet" href="./dashboard.css" />
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Top Header Bar -->
+  <header class="topbar">
+    <a href="./dashboard.html" class="topbar-brand">
+      <div class="brand-logo">R</div>
+      <div class="brand-title">REVIVE <span>| Inventory Portal</span></div>
+    </a>
+
+    <div class="topbar-center">Dismantling Technician</div>
+
+    <div class="topbar-user">
+      <div class="user-avatar">DT</div>
+      <div class="user-meta">
+        <span class="user-role">Dismantling Technician</span>
+        <span class="user-name" id="headerUserName">Aryan Srivastava</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="sidebar-profile">
+          <div class="user-avatar">DT</div>
+          <div class="user-meta">
+            <span class="user-role">Dismantling Technician</span>
+            <span class="user-name" id="sidebarUserName">Aryan Srivastava</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main Navigation">
+          <a href="./dashboard.html" class="nav-link active">
+            Dashboard
+          </a>
+          <a href="../operations-section/operations.html" class="nav-link">
+            Assigned Batches
+          </a>
+          <a href="../operations-section/workbench.html" class="nav-link">
+            Dismantling Workbench
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <a href="../catalog-kb-section/kb-guides.html" class="nav-link">Help &amp; Support</a>
+        <a href="#settings" class="nav-link">Settings</a>
+        <a href="../auth-section/login.html" class="nav-link logout" id="logoutBtn">Log out</a>
+      </div>
+    </aside>
+
+    <!-- Main Content + Footer -->
+    <div class="main-wrapper">
+      <main class="main-content">
+        <!-- Page Header -->
+        <div class="page-header">
+          <div>
+            <h1>Technician Dashboard</h1>
+            <p class="page-subtitle">Overview of assigned recovery batches, daily dismantling output, and safety flags.</p>
+          </div>
+          <div class="header-actions">
+            <a href="../operations-section/operations.html" class="btn btn-primary">
+              View All Batches
+            </a>
+            <button
+              type="button"
+              class="btn btn-outline toggle-sidebar-btn"
+              id="toggleSidebarBtn"
+              title="Toggle Sidebar"
+              aria-label="Toggle Sidebar"
+            >
+              &laquo;
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Cards Row -->
+        <section class="kpi-grid" aria-label="Key Performance Indicators">
+          <article class="kpi-card">
+            <span class="kpi-label">Assigned Batches</span>
+            <div class="kpi-value" id="kpiBatches">3</div>
+            <span class="kpi-meta">300 total units queued</span>
+          </article>
+
+          <article class="kpi-card">
+            <span class="kpi-label">Units Completed</span>
+            <div class="kpi-value" id="kpiCompleted">18</div>
+            <span class="kpi-meta">Across active shift</span>
+          </article>
+
+          <article class="kpi-card">
+            <span class="kpi-label">Parts Recovered</span>
+            <div class="kpi-value" id="kpiParts">142</div>
+            <span class="kpi-meta">86% recovery rate</span>
+          </article>
+
+          <article class="kpi-card kpi-alert">
+            <span class="kpi-label">Hazard / Hold Alerts</span>
+            <div class="kpi-value" id="kpiAlerts">3</div>
+            <span class="kpi-meta">Requires safety check</span>
+          </article>
+        </section>
+
+        <!-- Charts Row -->
+        <section class="charts-grid" aria-label="Analytics Charts">
+          <article class="chart-card">
+            <div class="card-header">
+              <h2>Unit Status by Stage</h2>
+              <span class="card-tag">Active Batches</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="stageBarChart"></canvas>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <div class="card-header">
+              <h2>Component Recovery Split</h2>
+              <span class="card-tag">Last 7 Days</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="recoveryDoughnutChart"></canvas>
+            </div>
+          </article>
+        </section>
+
+        <!-- Priority Queue Table -->
+        <section class="table-card" aria-label="Priority Dismantling Queue">
+          <div class="table-card-header">
+            <div>
+              <h2>Priority Dismantling Queue</h2>
+              <p class="table-subtitle">Jump straight back into in-progress or flagged units.</p>
+            </div>
+            <a href="../operations-section/operations.html" class="btn btn-outline">
+              Open Full Queue
+            </a>
+          </div>
+
+          <div class="table-responsive">
+            <table class="queue-table">
+              <thead>
+                <tr>
+                  <th>Batch ID</th>
+                  <th>Product ID</th>
+                  <th>Brand &amp; Model</th>
+                  <th>Status</th>
+                  <th>Safety Flag</th>
+                  <th class="action-col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="priorityQueueBody">
+                <!-- Populated dynamically by dashboard.js -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <div class="footer-brand">
+          <div class="brand-logo" style="width:26px;height:26px;font-size:0.75rem;">R</div>
+          <span>&copy; 2026 REVIVE</span>
+        </div>
+        <div class="footer-links">
+          <span>All rights reserved</span>
+          <span>|</span>
+          <a href="#help">Help</a>
+          <span>|</span>
+          <a href="#privacy">Privacy Policy</a>
+          <span>|</span>
+          <a href="#terms">Terms of Use</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="./dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REVIVE | Component Quality Testing</title>
+  <link rel="stylesheet" href="../shared/shared.css" />
+  <link rel="stylesheet" href="qc-tests.css" />
+</head>
+<body>
+  <header id="app-topbar" class="topbar"></header>
+
+  <div class="app-layout">
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <div class="main-wrapper">
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title" id="component-heading">COMPONENT (CMP-101-01)</h1>
+            <p class="subtitle" id="component-subheading">Batch: BCH-2026-101 • Quality Inspection Workflow</p>
+          </div>
+          <a href="operations.html" class="btn btn-secondary btn-sm">← Back to Batches</a>
+        </div>
+
+        <!-- Guard Notice if user opened qc-tests.html directly without selecting a batch -->
+        <section class="card locked-banner" id="batch-guard-notice" hidden>
+          <div>
+            <h3>Batch Selection Required</h3>
+            <p>Testing stages unlock only after opening a batch from the <strong>Batches</strong> section.</p>
+          </div>
+          <a href="operations.html" class="btn btn-primary btn-sm">Go to Batches</a>
+        </section>
+
+        <div id="test-workflow-container">
+          <!-- 3-Stage Pipeline -->
+          <section class="pipeline-stepper">
+            <button type="button" class="step-pill active" data-step="1" id="step-pill-1">
+              <span class="step-num">1</span>
+              <span>VISUAL TESTING</span>
+            </button>
+            <span class="step-arrow">→</span>
+            <button type="button" class="step-pill" data-step="2" id="step-pill-2">
+              <span class="step-num">2</span>
+              <span>FUNCTIONAL TESTING</span>
+            </button>
+            <span class="step-arrow">→</span>
+            <button type="button" class="step-pill" data-step="3" id="step-pill-3">
+              <span class="step-num">3</span>
+              <span>ELECTRICAL TESTING</span>
+            </button>
+          </section>
+
+          <!-- STEP 1: VISUAL TESTING (Upload Photos removed) -->
+          <form id="step-1-panel" class="test-stage-panel">
+            <div class="two-col-grid">
+              <div class="card stage-card">
+                <h3 class="card-section-title">CONDITION RATING</h3>
+                <p class="field-hint">Select overall exterior & structural grade (1 = Poor, 5 = Like New)</p>
+                <div class="rating-boxes" id="condition-rating-group">
+                  <label class="rating-box"><input type="radio" name="conditionRating" value="1" /><span>1</span></label>
+                  <label class="rating-box"><input type="radio" name="conditionRating" value="2" /><span>2</span></label>
+                  <label class="rating-box"><input type="radio" name="conditionRating" value="3" /><span>3</span></label>
+                  <label class="rating-box"><input type="radio" name="conditionRating" value="4" checked /><span>4</span></label>
+                  <label class="rating-box"><input type="radio" name="conditionRating" value="5" /><span>5</span></label>
+                </div>
+              </div>
+
+              <div class="card stage-card">
+                <h3 class="card-section-title">PHYSICAL DAMAGE</h3>
+                <p class="field-hint">Check all observed physical defects</p>
+                <div class="checkbox-grid">
+                  <label class="check-item"><input type="checkbox" name="damage" value="None" checked /> No Visible Damage</label>
+                  <label class="check-item"><input type="checkbox" name="damage" value="Surface Scratches" /> Surface Scratches</label>
+                  <label class="check-item"><input type="checkbox" name="damage" value="Housing Dent" /> Housing Dent / Crack</label>
+                  <label class="check-item"><input type="checkbox" name="damage" value="Corrosion" /> Rust / Corrosion</label>
+                  <label class="check-item"><input type="checkbox" name="damage" value="Bent Shaft/Pins" /> Bent Shaft / Pins</label>
+                  <label class="check-item"><input type="checkbox" name="damage" value="Burn Marks" /> Thermal Burn Marks</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="card full-field-card">
+              <label class="field-label" for="notes-step-1">INSPECTION NOTES</label>
+              <textarea id="notes-step-1" rows="2" placeholder="Enter visual inspection observations..."></textarea>
+            </div>
+
+            <div class="action-bar">
+              <button type="button" class="btn btn-secondary" onclick="saveProgress(1)">SAVE</button>
+              <button type="button" class="btn btn-primary" onclick="goToStep(2)">PROCEED</button>
+            </div>
+          </form>
+
+          <!-- STEP 2: FUNCTIONAL TESTING (Upload Photos removed) -->
+          <form id="step-2-panel" class="test-stage-panel" hidden>
+            <div class="two-col-grid">
+              <div class="card stage-card">
+                <h3 class="card-section-title">PERFORMANCE MEASUREMENTS</h3>
+                <div class="metric-input-row">
+                  <label for="rpm-val">RPM VALUE</label>
+                  <input type="number" id="rpm-val" placeholder="e.g., 1450" />
+                </div>
+                <div class="metric-input-row">
+                  <label for="noise-val">NOISE LEVEL (dB)</label>
+                  <input type="number" id="noise-val" placeholder="e.g., 42" />
+                </div>
+                <div class="metric-input-row">
+                  <label for="heat-val">HEAT GENERATION (°C)</label>
+                  <input type="number" id="heat-val" placeholder="e.g., 38" />
+                </div>
+              </div>
+
+              <div class="card stage-card">
+                <h3 class="card-section-title">TEST STATUS</h3>
+                <p class="field-hint">Overall mechanical & operational performance status</p>
+                <div class="status-toggle-group">
+                  <label class="status-option pass">
+                    <input type="radio" name="functionalStatus" value="PASS" checked />
+                    <span>PASS — Within Tolerance</span>
+                  </label>
+                  <label class="status-option warn">
+                    <input type="radio" name="functionalStatus" value="RECALIBRATE" />
+                    <span>MINOR DEVIATION — Needs Calibration</span>
+                  </label>
+                  <label class="status-option fail">
+                    <input type="radio" name="functionalStatus" value="FAIL" />
+                    <span>FAIL — Mechanical Fault</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="card full-field-card">
+              <label class="field-label" for="notes-step-2">INSPECTION NOTES</label>
+              <textarea id="notes-step-2" rows="2" placeholder="Enter functional load test notes..."></textarea>
+            </div>
+
+            <div class="action-bar">
+              <button type="button" class="btn btn-secondary" onclick="goToStep(1)">PREVIOUS</button>
+              <button type="button" class="btn btn-secondary" onclick="saveProgress(2)">SAVE</button>
+              <button type="button" class="btn btn-primary" onclick="goToStep(3)">PROCEED</button>
+            </div>
+          </form>
+
+          <!-- STEP 3: ELECTRICAL TESTING (Upload Photos & New Component button removed; Generate Certification added) -->
+          <form id="step-3-panel" class="test-stage-panel" hidden>
+            <div class="two-col-grid">
+              <div class="card stage-card">
+                <h3 class="card-section-title">ELECTRICAL READINGS</h3>
+                <div class="metric-input-row">
+                  <label for="voltage-val">VOLTAGE READING (V)</label>
+                  <input type="number" step="0.1" id="voltage-val" placeholder="e.g., 230.4" />
+                </div>
+                <div class="metric-input-row">
+                  <label for="resistance-val">RESISTANCE (Ω)</label>
+                  <input type="number" step="0.1" id="resistance-val" placeholder="e.g., 14.2" />
+                </div>
+              </div>
+
+              <div class="card stage-card">
+                <h3 class="card-section-title">SAFETY & CIRCUIT CHECKS</h3>
+                <div class="pass-fail-block">
+                  <span class="pf-title">CONTINUITY TEST</span>
+                  <div class="pf-buttons">
+                    <label class="pf-radio pass"><input type="radio" name="continuityTest" value="PASS" checked /><span>PASS</span></label>
+                    <label class="pf-radio fail"><input type="radio" name="continuityTest" value="FAIL" /><span>FAIL</span></label>
+                  </div>
+                </div>
+                <div class="pass-fail-block">
+                  <span class="pf-title">INSULATION TEST</span>
+                  <div class="pf-buttons">
+                    <label class="pf-radio pass"><input type="radio" name="insulationTest" value="PASS" checked /><span>PASS</span></label>
+                    <label class="pf-radio fail"><input type="radio" name="insulationTest" value="FAIL" /><span>FAIL</span></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card full-field-card">
+              <label class="field-label" for="notes-step-3">INSPECTION NOTES</label>
+              <textarea id="notes-step-3" rows="2" placeholder="Enter electrical multimeter & megger observations..."></textarea>
+            </div>
+
+            <div class="action-bar">
+              <button type="button" class="btn btn-secondary" onclick="goToStep(2)">PREVIOUS</button>
+              <button type="button" class="btn btn-secondary" onclick="saveProgress(3)">SAVE</button>
+              <button type="button" class="btn btn-soft" onclick="openPreviewModal()">PREVIEW</button>
+              <button type="button" class="btn btn-cert" onclick="openCertificationModal()">GENERATE CERTIFICATION</button>
+              <button type="button" class="btn btn-primary" onclick="submitFinalInspection()">SUBMIT</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="qc-toast" class="qc-toast" hidden></div>
+      </main>
+
+      <footer id="app-footer" class="app-footer"></footer>
+    </div>
+  </div>
+
+  <!-- Preview Report Modal -->
+  <div class="modal-backdrop" id="preview-modal" hidden>
+    <div class="modal-card card">
+      <div class="modal-header">
+        <h3>Full QC Test Report Preview</h3>
+        <button class="btn btn-secondary btn-sm" onclick="closePreviewModal()">✕</button>
+      </div>
+      <div id="preview-modal-body" class="preview-body"></div>
+    </div>
+  </div>
+
+  <!-- A, B, C Certification Modal -->
+  <div class="modal-backdrop" id="cert-modal" hidden>
+    <div class="modal-card card cert-card">
+      <div class="modal-header">
+        <div>
+          <span class="cert-kicker">REVIVE QUALITY ASSURANCE</span>
+          <h3>A, B, C COMPONENT CERTIFICATION</h3>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="closeCertificationModal()">✕</button>
+      </div>
+      <div id="cert-modal-body" class="cert-body"></div>
+      <div class="cert-footer-actions">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">PRINT CERTIFICATE</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="closeCertificationModal()">DONE</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../shared/shell.js"></script>
+  <script src="qc-tests.js"></script>
+</body>
+</html>

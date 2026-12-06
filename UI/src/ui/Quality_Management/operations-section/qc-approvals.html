@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QC Inspection Reports</title>
+  <link rel="stylesheet" href="../shared/shared.css" />
+  <link rel="stylesheet" href="qc-approvals.css" />
+</head>
+<body>
+  <header id="app-topbar" class="topbar"></header>
+
+  <div class="app-layout">
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <div class="main-wrapper">
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Quality Inspection Reports</h1>
+            <p class="subtitle">Review submitted visual, functional, and electrical test logs</p>
+          </div>
+        </div>
+
+        <section class="card table-card">
+          <div class="table-responsive">
+            <table class="qc-table">
+              <thead>
+                <tr>
+                  <th>Report ID</th>
+                  <th>Component ID</th>
+                  <th>Batch ID</th>
+                  <th>Visual Rating</th>
+                  <th>Functional</th>
+                  <th>Electrical</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="reports-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer id="app-footer" class="app-footer"></footer>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="report-modal" hidden>
+    <div class="modal-card card">
+      <div class="modal-header">
+        <h3 id="report-modal-title">Inspection Report</h3>
+        <button class="btn btn-secondary btn-sm" onclick="closeReportModal()">✕</button>
+      </div>
+      <div id="report-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="../shared/shell.js"></script>
+  <script src="../mocks/qc-mock-data.js"></script>
+  <script src="qc-approvals.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REVIVE | Operations Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">R</div>
+        <div><strong>REVIVE</strong><span>Inventory Portal</span></div>
+      </div>
+      <div class="breadcrumb">Dashboard <span>/</span> Operations <span>/</span> <strong id="breadcrumb-current">Returned Batches</strong></div>
+      <div class="profile">
+        <!-- <div class="avatar">IM</div> -->
+        <!-- <div><strong>Inventory Manager</strong><span>Full Name</span></div> -->
+        <!-- <span class="chevron">⌄</span> -->
+      </div>
+    </header>
+
+    <aside class="sidebar">
+      <div class="side-user"><div class="avatar">IM</div><div><strong>Admin</strong><span>Full Name</span></div></div>
+      <nav>
+        <a href="#" class="nav-link"><span class="nav-icon"></span>Dashboard</a>
+        <a href="#" class="nav-link"><span class="nav-icon"></span>User Management</a>
+        <div class="nav-group">
+          <a href="#" class="nav-link parent active"><span class="nav-icon"></span>Operations <span class="nav-arrow">⌄</span></a>
+          <div class="subnav">
+            <button class="sub-link selected" data-page="returned"><span>•</span>Returned Batches</button>
+            <button class="sub-link" data-page="dismantling"><span>•</span>Dismantling</button>
+            <button class="sub-link" data-page="quality"><span>•</span>Quality Testing</button>
+            <button class="sub-link" data-page="classification"><span>•</span>Classification</button>
+          </div>
+        </div>
+        <a href="#" class="nav-link"><span class="nav-icon">▤</span>Revenue</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="#" class="nav-link">ⓘ Help &amp; Support</a>
+        <a href="#" class="nav-link">⚙ Settings</a>
+        <a href="#" class="nav-link">↪ Log out</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">OPERATIONS MANAGEMENT</p>
+          <h1 id="page-title">Returned Batches</h1>
+          <p id="page-description">Track received return batches and coordinate their next processing stage.</p>
+        </div>
+      </section>
+
+      <div class="stage-tabs" role="tablist" aria-label="Operations stages">
+        <button class="stage-tab active" data-page="returned"><span>▣</span>Returned Batches</button>
+        <button class="stage-tab" data-page="dismantling"><span>⚒</span>Dismantling</button>
+        <button class="stage-tab" data-page="quality"><span>♧</span>Quality Testing</button>
+        <button class="stage-tab" data-page="classification"><span>▱</span>Classification</button>
+      </div>
+
+      <section class="kpi-grid" id="kpi-grid"></section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div><h2 id="table-title">Returned Batches</h2><p id="table-description">List of received return batches and their current status.</p></div>
+          <span class="record-count" id="record-count">248 total records</span>
+        </div>
+        <div class="toolbar" id="toolbar">
+          <select id="category-filter" aria-label="Category filter"><option value="">All Categories</option><option>Washing Machine</option><option>Air Conditioner</option><option>Refrigerator</option><option>Microwave Oven</option><option>Water Purifier</option></select>
+          <select id="status-filter" aria-label="Status filter"><option value="">All Statuses</option></select>
+          <input type="date" id="date-filter" aria-label="Filter by date" />
+          <div class="search-wrap"><span>⌕</span><input id="search-input" type="search" placeholder="Search batch ID, product, technician..." /></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead id="table-head"></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+        <div class="table-footer">
+          <span id="showing-text">Showing 1–5 of 248 records</span>
+          <div class="pagination"><button aria-label="Previous page">‹</button><button class="current">1</button><button>2</button><button>3</button><span>…</span><button>›</button></div>
+        </div>
+      </section>
+      <footer class="footer">
+        <div class="footer-brand"><div class="brand-mark small">R</div><div><strong>REVIVE</strong><span>Inventory Portal</span><small>© 2026 REVIVE</small></div></div>
+        <div>© 2026 REVIVE | All rights reserved <span>|</span> Help <span>|</span> Privacy Policy <span>|</span> Terms of Use</div>
+      </footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
